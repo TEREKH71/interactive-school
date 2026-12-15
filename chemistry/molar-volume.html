@@ -117,11 +117,11 @@ function renderLab(){
  $("gasLabel").style.borderColor=c.color;
  // Piston position is a visual scale only; the numerical volume is calculated from the ideal-gas equation.
  const fraction=Math.max(0,Math.min(1,(c.V-0.5)/10));
- const top=54+fraction*75;
+ const top=129-fraction*75;
  $("piston").style.top=top+"px";$("rod").style.height=(top-35)+"px";
  const particles=$("particles");particles.innerHTML="";
  const count=Math.max(8,Math.min(38,Math.round(10+c.V*2)));
- for(let i=0;i<count;i++){const p=document.createElement("i");p.className="particle";p.style.left=(8+Math.random()*82)+"%";p.style.top=(18+Math.random()*72)+"%";p.style.animationDelay=(-Math.random()*3)+"s";p.style.background=c.color;particles.appendChild(p);}
+ for(let i=0;i<count;i++){const p=document.createElement("i");p.className="particle";p.style.left=(8+Math.random()*82)+"%";p.style.top=(Math.max(0,top-35+15)+Math.random()*Math.max(0,145-(top-35+15)))+"px";p.style.animationDelay=(-Math.random()*3)+"s";p.style.background=c.color;particles.appendChild(p);}
 }
 $("gas").addEventListener("change",renderLab);$("mass").addEventListener("input",renderLab);
 function addTrial(){
@@ -137,6 +137,7 @@ function renderTable(){
  trials.forEach((t,i)=>{
   const tr=document.createElement("tr");
   tr.innerHTML=`<td>${i+1}</td><td class="celltext">${t.name}</td><td>${t.formula}</td><td>${fmt(t.M,3)}</td><td>${fmt(t.m,2)}</td><td><input aria-label="Кількість речовини досліду ${i+1}" type="number" min="0" step="any" placeholder="n" data-i="${i}" data-field="n"></td><td>${fmt(t.V,3)}</td><td><input aria-label="Молярний об’єм досліду ${i+1}" type="number" min="0" step="any" placeholder="Vₘ" data-i="${i}" data-field="vm"></td><td class="no-print"><span id="check-${i}" class="hint">Не перевірено</span></td>`;
+  tr.querySelector('[data-field="n"]').value=t.enteredN??""; tr.querySelector('[data-field="vm"]').value=t.enteredVm??"";
   body.appendChild(tr);
  });
  body.querySelectorAll("input").forEach(inp=>inp.addEventListener("input",()=>{const t=trials[Number(inp.dataset.i)];t[inp.dataset.field==="n"?"enteredN":"enteredVm"]=inp.value;}));

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b69">
+<title>Навчальне дослідження — Молярний об’єм газів</title>
+<style>
+:root{--navy:#173b69;--blue:#2867b2;--cyan:#38b9c9;--ink:#17263c;--muted:#64748b;--paper:#f3f7fc;--line:#dce6f1;--white:#fff;--gold:#ffca62;--green:#16845b;--red:#c43d4c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#15345f,#2867b2 65%,#36a9bd);color:white;padding:34px 20px 42px}
+.hero{max-width:1180px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:800;opacity:.85}.hero h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.12;margin:10px 0}.hero p{max-width:760px;margin:10px 0 0;color:#e6f3ff}.schoolline{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.schoolline span{background:#ffffff20;border:1px solid #ffffff38;border-radius:999px;padding:6px 12px;font-size:.9rem}
+main{max-width:1180px;margin:-18px auto 50px;padding:0 16px}.progress{display:flex;gap:7px;flex-wrap:wrap;background:white;padding:12px;border-radius:14px;box-shadow:0 8px 28px #15345f12;margin-bottom:18px}.progress a{font-size:.83rem;text-decoration:none;color:var(--navy);background:#edf4fb;border-radius:8px;padding:7px 10px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(17px,3vw,28px);margin:16px 0;box-shadow:0 8px 26px #173b6909}.card h2{font-size:1.3rem;margin:0 0 14px;color:var(--navy)}.num{display:inline-grid;place-items:center;width:30px;height:30px;background:#e6f3fb;color:var(--blue);border-radius:9px;margin-right:8px;font-size:.95rem}
+label{display:block;font-weight:650;margin:10px 0 5px}input,select,textarea{font:inherit;color:var(--ink);border:1px solid #cbd8e7;border-radius:10px;padding:10px 12px;background:#fff;width:100%;min-width:0}input:focus,select:focus,textarea:focus{outline:3px solid #38b9c933;border-color:var(--cyan)}textarea{min-height:95px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hint{color:var(--muted);font-size:.91rem}.question{background:#fff8e8;border-left:4px solid var(--gold);padding:13px 16px;border-radius:9px;font-weight:700}
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:20px;align-items:stretch}.stage{background:linear-gradient(180deg,#eaf7ff,#f7fbff);border:1px solid #d5e9f6;border-radius:16px;padding:14px;min-height:345px;position:relative;overflow:hidden}.stagehead{display:flex;justify-content:space-between;gap:8px;align-items:center}.tag{font-size:.8rem;background:#dff4f6;color:#12616b;border-radius:999px;padding:4px 9px;font-weight:700}.apparatus{height:245px;position:relative;margin:8px auto 0;max-width:520px}.vessel{position:absolute;left:18%;right:18%;top:35px;height:165px;border:4px solid #6b91ad;border-top:0;border-radius:0 0 22px 22px;background:#b9e7f455;overflow:hidden;box-shadow:inset 0 -10px 18px #66b6d322}.vessel:before,.vessel:after{content:"";position:absolute;top:0;width:4px;height:14px;background:#6b91ad}.vessel:before{left:-4px}.vessel:after{right:-4px}.piston{position:absolute;z-index:3;left:18%;right:18%;height:15px;top:var(--piston,55px);background:linear-gradient(#9db1c4,#526e89);border:2px solid #405b75;border-radius:5px;box-shadow:0 4px 5px #173b6933;transition:top .45s ease}.rod{position:absolute;z-index:4;left:calc(50% - 5px);top:0;width:10px;height:var(--rod,55px);background:linear-gradient(90deg,#718da7,#d9e5ef,#718da7);border-radius:5px;transition:height .45s ease}.weight{position:absolute;top:-3px;left:calc(50% - 20px);width:40px;height:23px;border-radius:5px;background:#f0b94e;border:2px solid #b67c1b;z-index:5}.scale{position:absolute;right:3%;top:42px;color:#49667f;font-size:.76rem;line-height:2}.scale b{display:block;border-top:1px solid #8ca9bf;width:28px}.particle{position:absolute;width:7px;height:7px;border-radius:50%;background:#2689d5;box-shadow:0 0 8px #2689d588;animation:float 2.4s ease-in-out infinite alternate}.particle:nth-child(3n){background:#e08a45;animation-duration:3s}.particle:nth-child(4n){animation-duration:1.8s}@keyframes float{from{transform:translate(0,0)}to{transform:translate(8px,-12px)}}.gauge{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #cfe0ed;border-radius:10px;padding:6px 12px;font-size:.82rem;white-space:nowrap}.controls{display:flex;flex-direction:column;gap:12px}.controlbox{background:#f7faff;border:1px solid var(--line);padding:13px;border-radius:13px}.controlbox label{margin-top:0}.bigvalue{font-size:1.4rem;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}.readouts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.readout{background:white;border:1px solid var(--line);border-radius:10px;padding:9px}.readout small{display:block;color:var(--muted)}.readout strong{font-size:1.05rem;font-variant-numeric:tabular-nums}
+button{border:0;border-radius:10px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;transition:.15s}button:hover{filter:brightness(.96);transform:translateY(-1px)}button:focus-visible{outline:3px solid #38b9c9}.primary{background:var(--blue);color:white}.secondary{background:#e9f1fa;color:var(--navy)}.danger{background:#fff0f1;color:#a72e3c}.success{background:#e5f6ee;color:#126b49}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.formula{display:inline-block;background:#edf5ff;border:1px solid #d5e5f6;border-radius:9px;padding:8px 12px;font-weight:750;color:#164d87;margin:4px 5px 4px 0}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:940px;font-size:.9rem}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center}th{background:#edf4fb;color:var(--navy);font-weight:750}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}td input{min-width:88px;padding:7px}td .celltext{font-weight:650}.status{min-height:24px;margin-top:9px;font-weight:700}.status.ok{color:var(--green)}.status.bad{color:var(--red)}.questions li{margin:8px 0}.footer{text-align:center;color:var(--muted);font-size:.85rem;padding:12px}
+@media(max-width:780px){.grid{grid-template-columns:1fr 1fr}.lab,.two{grid-template-columns:1fr}.stage{min-height:330px}.progress{position:static}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.hero{padding:0 2px}.schoolline span{font-size:.8rem}.card{border-radius:14px}.apparatus{transform:scale(.92);transform-origin:top center;margin-bottom:-12px}.actions button{flex:1 1 130px}}
+@media print{body{background:white;font-size:11pt}header{padding:15px;background:#fff!important;color:#111;border-bottom:2px solid #333}.hero p{color:#333}.schoolline span{border:1px solid #888;background:white}.progress,.actions button,.no-print{display:none!important}main{margin:0;max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid;border:1px solid #aaa;margin:10px 0;padding:14px}.stage{min-height:260px;print-color-adjust:exact;-webkit-print-color-adjust:exact}input,textarea,select{border:0;border-bottom:1px solid #888;border-radius:0;padding:4px}textarea{min-height:60px}table{font-size:8pt;min-width:0}th,td{padding:5px 3px}.lab{grid-template-columns:1fr 1fr}.footer{display:none}button{display:none}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Інтерактивне навчальне дослідження · хімія · 8 клас</div>
+<h1>Визначення молярного об’єму газів</h1>
+<p>Досліди, змінюй масу газу, спостерігай за рухом поршня та перевір, чи впливає хімічний склад газу на його молярний об’єм.</p>
+<div class="schoolline"><span>ЗЗСО «Пальміра»</span><span>Учитель: Зобенько Тамара Іванівна</span><span>Модель: ідеальний газ</span></div>
+</div></header>
+<main>
+<nav class="progress no-print" aria-label="Навігація"><a href="#student">Учень</a><a href="#problem">Проблема й гіпотеза</a><a href="#lab">Лабораторія</a><a href="#table">Результати</a><a href="#analysis">Аналіз</a><a href="#conclusion">Висновок</a></nav>
+
+<section class="card" id="student"><h2><span class="num">1</span>Дані дослідника</h2>
+<div class="grid"><div><label for="surname">Прізвище</label><input id="surname" autocomplete="family-name" placeholder="Введіть прізвище"></div><div><label for="firstname">Ім’я</label><input id="firstname" autocomplete="given-name" placeholder="Введіть ім’я"></div><div><label for="patronymic">По батькові</label><input id="patronymic" placeholder="Введіть по батькові"></div></div>
+</section>
+
+<section class="card" id="problem"><h2><span class="num">2</span>Проблемне питання та гіпотеза</h2>
+<div class="question">Чи залежить молярний об’єм газу від його хімічного складу?</div>
+<label for="hypothesis">Сформулюй власну гіпотезу. Поясни, чому ти так вважаєш.</label><textarea id="hypothesis" placeholder="Я припускаю, що… Тому що…"></textarea>
+</section>
+
+<section class="card" id="lab"><h2><span class="num">3</span>Віртуальна лабораторія</h2>
+<p class="hint">Обери газ і задай його масу. Посудина змінює об’єм відповідно до рівняння стану ідеального газу. Молярний об’єм тут не показується — його потрібно визначити самостійно за результатами дослідів.</p>
+<div class="lab">
+<div class="stage">
+<div class="stagehead"><strong>Газ у циліндрі з рухомим поршнем</strong><span class="tag">Ідеальний газ</span></div>
+<div class="apparatus" id="apparatus">
+<div class="rod" id="rod"></div><div class="weight"></div>
+<div class="vessel" id="vessel"><div id="particles"></div></div>
+<div class="piston" id="piston"></div>
+<div class="scale"><b>100</b><b>75</b><b>50</b><b>25</b></div>
+<div class="gauge" id="gasLabel">Газ: водень (H₂)</div>
+</div>
+<div class="hint" style="text-align:center">Схематична модель посудини · частинки рухаються хаотично</div>
+</div>
+<div class="controls">
+<div class="controlbox"><label for="gas">Оберіть газ</label><select id="gas"><option value="H2">Водень — H₂</option><option value="O2">Кисень — O₂</option><option value="N2">Азот — N₂</option><option value="CO2">Вуглекислий газ — CO₂</option><option value="He">Гелій — He</option></select><div class="hint" id="molarMassLabel">Молярна маса: 2,016 г/моль</div></div>
+<div class="controlbox"><label for="mass">Маса газу, г</label><input id="mass" type="range" min="0.10" max="5" step="0.01" value="0.50"><div class="bigvalue"><span id="massValue">0,50</span> г</div><div class="hint">Пересувай повзунок, щоб змінити масу.</div></div>
+<div class="controlbox"><strong>Умови досліду</strong><div class="readouts"><div class="readout"><small>Температура</small><strong>0 °C</strong></div><div class="readout"><small>Тиск</small><strong>101,325 кПа</strong></div></div><div class="hint" style="margin-top:8px">Температура: 273,15 K · тиск сталий.</div></div>
+<div class="controlbox"><div class="readouts"><div class="readout"><small>Кількість речовини n</small><strong id="nValue">— моль</strong></div><div class="readout"><small>Об’єм газу V</small><strong id="vValue">— л</strong></div></div><div class="hint" style="margin-top:8px">Обчисли n за формулою n = m/M, а потім порівняй V та n у різних дослідах.</div>
+<button class="primary" id="addTrial" style="width:100%;margin-top:10px">Додати дослід до таблиці</button><div class="status" id="labStatus" aria-live="polite"></div></div>
+</div></div>
+</section>
+
+<section class="card" id="table"><h2><span class="num">4</span>Таблиця результатів дослідження</h2>
+<p class="hint">Виконай щонайменше п’ять дослідів із різними газами. Для кожного рядка самостійно введи обчислену кількість речовини та молярний об’єм. Об’єм із віртуальної лабораторії переноситься до таблиці автоматично.</p>
+<div class="tablewrap"><table><thead><tr><th>№</th><th>Назва газу</th><th>Формула</th><th>M, г/моль</th><th>m, г</th><th>n, моль<br><small>введи самостійно</small></th><th>V, л<br><small>із моделі</small></th><th>Vₘ, л/моль<br><small>введи самостійно</small></th><th class="no-print">Перевірка</th></tr></thead><tbody id="trialsBody"><tr id="emptyRow"><td colspan="9" style="text-align:center;color:#64748b;padding:20px">Поки що немає дослідів. Додай перший у віртуальній лабораторії.</td></tr></tbody></table></div>
+<div class="actions no-print"><button class="secondary" id="checkAll">Перевірити всі розрахунки</button></div><div id="tableStatus" class="status" aria-live="polite"></div>
+<div style="margin-top:15px"><strong>Формули для самостійних розрахунків:</strong><br><span class="formula">n = m / M</span><span class="formula">Vₘ = V / n</span></div>
+<p class="hint">Позначення: m — маса газу; M — молярна маса; n — кількість речовини; V — об’єм газу; Vₘ — молярний об’єм.</p>
+</section>
+
+<section class="card" id="analysis"><h2><span class="num">5</span>Аналіз результатів</h2>
+<p>Дай відповіді на запитання, спираючись на власну таблицю.</p>
+<ol class="questions">
+<li>Як змінюється об’єм газу, якщо збільшити його масу за незмінних температури й тиску?</li>
+<li>Чи однакову кількість речовини містять однакові об’єми різних газів за однакових умов?</li>
+<li>Порівняй обчислені значення Vₘ для водню, кисню, азоту, вуглекислого газу та гелію. Чи помітна залежність від формули газу?</li>
+<li>Які величини залишалися незмінними в усіх дослідах? Чому важливо було підтримувати однакові умови?</li>
+</ol>
+<label for="analysisText">Мої відповіді та спостереження</label><textarea id="analysisText" placeholder="У ході дослідження я помітив/помітила, що…"></textarea>
+</section>
+
+<section class="card" id="conclusion"><h2><span class="num">6</span>Висновок</h2>
+<label for="conclusionText">Сформулюй власний висновок: чи підтвердилася гіпотеза? Від чого залежить молярний об’єм газу за сталих умов?</label>
+<textarea id="conclusionText" placeholder="Отже, моя гіпотеза… За результатами дослідів можна зробити висновок, що…"></textarea>
+<div id="completion" class="hint" style="margin-top:12px">Після внесення щонайменше п’яти дослідів і перевірки розрахунків відкриється пояснення результату.</div>
+<div id="modelNote" hidden style="margin-top:14px;padding:14px;background:#e8f7ef;border-left:4px solid #16845b;border-radius:10px"><strong>Дослідження завершено!</strong><p>За моделлю ідеального газу за однакових температури й тиску однакові кількості речовини будь-якого газу займають однаковий об’єм. Отже, молярний об’єм за заданих умов не залежить від хімічного складу ідеального газу.</p><p>У реальності молекули газів взаємодіють між собою та мають власний об’єм, тому реальні гази можуть дещо відхилятися від моделі ідеального газу. Відхилення особливо помітні за високого тиску та низької температури.</p></div>
+<div class="actions no-print"><button class="primary" id="finish">Завершити дослідження та відкрити пояснення</button><button class="secondary" id="print">Друк / Зберегти у PDF</button><button class="danger" id="clear">Очистити результати</button></div>
+<div id="finishStatus" class="status" aria-live="polite"></div>
+</section>
+<div class="footer">ЗЗСО «Пальміра» · Навчальна робота з хімії · 8 клас</div>
+</main>
+<script>
+(()=>{
+"use strict";
+const gases={
+ H2:{name:"Водень",formula:"H₂",M:2.016,color:"#3b9be8"},
+ O2:{name:"Кисень",formula:"O₂",M:31.998,color:"#e47d53"},
+ N2:{name:"Азот",formula:"N₂",M:28.014,color:"#8368d7"},
+ CO2:{name:"Вуглекислий газ",formula:"CO₂",M:44.01,color:"#35a58a"},
+ He:{name:"Гелій",formula:"He",M:4.003,color:"#e1aa36"}
+};
+const $=id=>document.getElementById(id);
+const fmt=(x,d=3)=>Number(x).toLocaleString("uk-UA",{minimumFractionDigits:d,maximumFractionDigits:d});
+const T=273.15,P=101.325,R=8.314462618; // kPa·L/(mol·K)
+let trials=[];
+function current(){
+ const g=gases[$("gas").value],m=Number($("mass").value),n=m/g.M,V=n*R*T/P;
+ return {key:$("gas").value,...g,m,n,V};
+}
+function renderLab(){
+ const c=current();$("massValue").textContent=fmt(c.m,2);
+ $("molarMassLabel").textContent="Молярна маса: "+fmt(c.M,3)+" г/моль";
+ $("nValue").textContent=fmt(c.n,4)+" моль";$("vValue").textContent=fmt(c.V,3)+" л";
+ $("gasLabel").textContent="Газ: "+c.name+" ("+c.formula+")";
+ $("gasLabel").style.borderColor=c.color;
+ // Piston position is a visual scale only; the numerical volume is calculated from the ideal-gas equation.
+ const fraction=Math.max(0,Math.min(1,(c.V-0.5)/10));
+ const top=129-fraction*75;
+ $("piston").style.top=top+"px";$("rod").style.height=(top-35)+"px";
+ const particles=$("particles");particles.innerHTML="";
+ const count=Math.max(8,Math.min(38,Math.round(10+c.V*2)));
+ for(let i=0;i<count;i++){const p=document.createElement("i");p.className="particle";p.style.left=(8+Math.random()*82)+"%";p.style.top=(Math.max(0,top-35+15)+Math.random()*Math.max(0,145-(top-35+15)))+"px";p.style.animationDelay=(-Math.random()*3)+"s";p.style.background=c.color;particles.appendChild(p);}
+}
+$("gas").addEventListener("change",renderLab);$("mass").addEventListener("input",renderLab);
+function addTrial(){
+ const c=current();
+ if(trials.length>=10){$("labStatus").textContent="У таблиці вже 10 дослідів. Очисть результати, щоб почати нову роботу.";return;}
+ trials.push({...c,id:Date.now()+Math.random()});
+ renderTable();$("labStatus").textContent="Дослід №"+trials.length+" додано. Заповни в таблиці n та Vₘ.";
+ $("labStatus").className="status ok";
+}
+function renderTable(){
+ const body=$("trialsBody");body.innerHTML="";
+ if(!trials.length){body.innerHTML='<tr id="emptyRow"><td colspan="9" style="text-align:center;color:#64748b;padding:20px">Поки що немає дослідів. Додай перший у віртуальній лабораторії.</td></tr>';return;}
+ trials.forEach((t,i)=>{
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td>${i+1}</td><td class="celltext">${t.name}</td><td>${t.formula}</td><td>${fmt(t.M,3)}</td><td>${fmt(t.m,2)}</td><td><input aria-label="Кількість речовини досліду ${i+1}" type="number" min="0" step="any" placeholder="n" data-i="${i}" data-field="n"></td><td>${fmt(t.V,3)}</td><td><input aria-label="Молярний об’єм досліду ${i+1}" type="number" min="0" step="any" placeholder="Vₘ" data-i="${i}" data-field="vm"></td><td class="no-print"><span id="check-${i}" class="hint">Не перевірено</span></td>`;
+  tr.querySelector('[data-field="n"]').value=t.enteredN??""; tr.querySelector('[data-field="vm"]').value=t.enteredVm??"";
+  body.appendChild(tr);
+ });
+ body.querySelectorAll("input").forEach(inp=>inp.addEventListener("input",()=>{const t=trials[Number(inp.dataset.i)];t[inp.dataset.field==="n"?"enteredN":"enteredVm"]=inp.value;}));
+}
+function checkTrial(i){
+ const t=trials[i],n=Number(t.enteredN),vm=Number(t.enteredVm);
+ const nOk=Number.isFinite(n)&&n>0&&Math.abs(n-t.n)<=Math.max(0.0005,t.n*0.015);
+ const vmExpected=t.V/t.n;
+ const vmOk=Number.isFinite(vm)&&vm>0&&Math.abs(vm-vmExpected)<=Math.max(0.03,vmExpected*0.015);
+ const el=$("check-"+i);
+ if(nOk&&vmOk){el.textContent="Правильно ✓";el.style.color="#16845b";return true;}
+ el.textContent=(!nOk&&!vmOk)?"Перевір n і Vₘ":!nOk?"Перевір n":"Перевір Vₘ";el.style.color="#c43d4c";return false;
+}
+function checkAll(){
+ if(!trials.length){$("tableStatus").textContent="Спочатку додай досліди.";return false;}
+ const ok=trials.map((_,i)=>checkTrial(i)).filter(Boolean).length;
+ $("tableStatus").textContent=`Правильно виконано: ${ok} із ${trials.length}. Похибка до 1,5% допускається для округлення.`;
+ $("tableStatus").className="status "+(ok===trials.length?"ok":"bad");
+ return ok===trials.length;
+}
+$("addTrial").addEventListener("click",addTrial);$("checkAll").addEventListener("click",checkAll);
+$("finish").addEventListener("click",()=>{
+ const missing=[];
+ if(!$("surname").value.trim()||!$("firstname").value.trim())missing.push("вкажи прізвище та ім’я");
+ if(!$("hypothesis").value.trim())missing.push("сформулюй гіпотезу");
+ if(trials.length<5)missing.push("виконай щонайменше п’ять дослідів");
+ const checked=checkAll();
+ if(!checked)missing.push("виправ розрахунки в таблиці");
+ if(missing.length){$("finishStatus").textContent="Ще потрібно: "+missing.join("; ")+ ".";$("finishStatus").className="status bad";return;}
+ $("modelNote").hidden=false;$("completion").textContent="Усі п’ять або більше дослідів додано, розрахунки перевірено.";
+ $("finishStatus").textContent="Чудова робота! Пояснення результату відкрито нижче."; $("finishStatus").className="status ok";
+ $("modelNote").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("print").addEventListener("click",()=>window.print());
+$("clear").addEventListener("click",()=>{
+ if(!confirm("Очистити всі введені дані та результати дослідів?"))return;
+ ["surname","firstname","patronymic","hypothesis","analysisText","conclusionText"].forEach(id=>$(id).value="");
+ trials=[];renderTable();$("modelNote").hidden=true;$("completion").textContent="Після внесення щонайменше п’яти дослідів і перевірки розрахунків відкриється пояснення результату.";
+ ["labStatus","tableStatus","finishStatus"].forEach(id=>{$(id).textContent="";$(id).className="status";});
+ $("gas").value="H2";$("mass").value="0.50";renderLab();window.scrollTo({top:0,behavior:"smooth"});
+});
+renderLab();
+})();
+</script>
+</body></html>

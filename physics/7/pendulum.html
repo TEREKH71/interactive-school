@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+* { box-sizing: border-box; }
+
+body { margin: 0px; background: rgb(13, 21, 30); color: rgb(238, 246, 255); font: 16px / 1.45 system-ui, -apple-system, sans-serif; }
+
+main { max-width: 980px; margin: auto; padding: clamp(16px, 4vw, 48px); }
+
+header { margin-bottom: 19px; }
+
+.tag { color: rgb(113, 223, 197); letter-spacing: 0.13em; font-size: 0.73rem; font-weight: 800; }
+
+h1 { margin: 5px 0px; font-size: clamp(2rem, 6vw, 3.3rem); line-height: 1.04; }
+
+p { margin: 6px 0px; color: rgb(181, 201, 220); }
+
+.layout { display: grid; grid-template-columns: minmax(0px, 1.3fr) minmax(0px, 1fr); gap: 14px; align-items: start; }
+
+.card { background: rgb(21, 34, 45); border: 1px solid rgb(52, 80, 100); border-radius: 19px; }
+
+.stage { overflow: hidden; position: relative; }
+
+.stage svg { display: block; width: 100%; height: auto; background: rgb(17, 29, 40); }
+
+.stagefoot { display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); background: rgb(21, 34, 45); border-top: 1px solid rgb(52, 80, 100); }
+
+.readout { min-width: 0px; padding: 12px 9px; text-align: center; }
+
+.readout + .readout { border-left: 1px solid rgb(52, 80, 100); }
+
+.readout strong { display: block; font-size: clamp(1rem, 4vw, 1.48rem); font-variant-numeric: tabular-nums; }
+
+.readout span { color: rgb(181, 201, 220); font-size: 0.74rem; }
+
+.controls { padding: 15px; }
+
+.row { display: flex; justify-content: space-between; gap: 6px; font-weight: 700; }
+
+.row output { color: rgb(137, 240, 214); font-variant-numeric: tabular-nums; }
+
+.sl { width: 100%; accent-color: rgb(114, 227, 198); margin: 4px 0px 9px; min-height: 38px; cursor: pointer; }
+
+.actions { display: flex; gap: 8px; margin-top: 2px; }
+
+.actions button { min-height: 46px; border-radius: 11px; border: 1px solid rgb(87, 112, 133); background: rgb(38, 56, 73); color: rgb(245, 251, 255); font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 750; flex: 1 1 0%; cursor: pointer; }
+
+.actions .primary { background: rgb(129, 238, 209); color: rgb(16, 37, 44); border-color: rgb(129, 238, 209); flex: 1.45 1 0%; }
+
+.actions button:disabled { opacity: 0.55; cursor: default; }
+
+button:focus-visible, input:focus-visible { outline: rgb(247, 200, 125) solid 3px; outline-offset: 2px; }
+
+.status { font-size: 0.87rem; margin-top: 9px; min-height: 2.7em; }
+
+.small { font-size: 0.78rem; color: rgb(168, 190, 208); margin-top: 8px; }
+
+.graphlabel { fill: rgb(159, 186, 207); font: 14px system-ui; }
+
+.step { fill: rgb(137, 240, 214); font: 700 15px system-ui; }
+
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; gap: 11px; }
+  .stage svg { max-height: 37vh; }
+  .controls { padding: 13px; }
+  main { padding-top: 15px; }
+  header { margin-bottom: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+}
+
+.lab-guide { margin-top: 24px; padding: clamp(16px, 3vw, 28px); scroll-margin-top: 12px; }
+
+.lab-guide .lab-kicker { color: rgb(137, 240, 214); font-size: 0.875rem; font-weight: 750; margin: 0px 0px 4px; }
+
+.lab-guide h2 { margin: 0px 0px 12px; font-size: clamp(1.35rem, 4vw, 1.9rem); line-height: 1.16; }
+
+.lab-guide h3 { margin: 18px 0px 6px; font-size: 1.05rem; }
+
+.lab-guide ol, .lab-guide ul { margin: 0px; padding-inline-start: 1.45em; }
+
+.lab-guide li + li { margin-top: 0.38em; }
+
+.lab-guide li::marker { color: rgb(137, 240, 214); font-weight: 750; }
+
+.lab-guide .lab-note { padding: 10px 12px; margin: 14px 0px 0px; border-left: 3px solid rgb(129, 238, 209); background: rgb(17, 29, 40); border-radius: 0px 8px 8px 0px; }
+
+.lab-guide strong { color: rgb(238, 246, 255); }</style><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Маятник · Мінілабораторія</title></head><body><main><a href='../index.html' style='color:#89f0d6'>← До лабораторій</a><header><div class="tag">ФІЗИКА · МІНІЛАБОРАТОРІЯ</div><h1>Маятник</h1><p>Зміни довжину або масу й порівняй час 10 коливань.</p></header>
+<div class="layout"><section class="card stage" aria-label="Модель і вимірювання"><svg id="stage" viewBox="0 0 500 320" role="img" aria-label="Нитяний маятник на підвісі">
+<defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#263b4e" stroke-width="1"></path></pattern><radialGradient id="ball" cx="35%" cy="25%" r="75%"><stop stop-color="#c8ffed"></stop><stop offset="1" stop-color="#44b99f"></stop></radialGradient></defs><rect width="500" height="320" fill="url(#grid)"></rect><path d="M206 46h88" stroke="#adc6d9" stroke-width="5" stroke-linecap="round"></path><path d="M220 36l8 10m17-10 8 10m17-10 8 10" stroke="#668499" stroke-width="2"></path><line id="vertical" x1="250" y1="51" x2="250" y2="169" stroke="#688396" stroke-dasharray="4 6"></line><path id="arc" fill="none" stroke="#76b6ad" stroke-width="2" opacity=".7" d="M231.59329316730538,155.38962181929406 A106,106 0 0 0 268.4067068326946,155.38962181929406"></path><line id="string" x1="250" y1="51" x2="268.4067068326946" y2="155.38962181929406" stroke="#e2edf5" stroke-width="2.5"></line><circle cx="250" cy="51" r="5" fill="#e4f0fb"></circle><circle id="bob" cx="268.4067068326946" cy="155.38962181929406" r="15.010407640085653" fill="url(#ball)" stroke="#9af1db" stroke-width="1.2"></circle><text class="graphlabel" x="17" y="296">Відхилення на старті: 10°</text></svg><div class="stagefoot"><div class="readout"><strong id="elapsed">0,00 с</strong><span>Час</span></div><div class="readout"><strong id="cycles">0 / 10</strong><span>Коливання</span></div><div class="readout"><strong id="period">—</strong><span>Період</span></div></div></section>
+<section class="card controls" aria-label="Налаштування маятника"><label for="length" class="row">Довжина нитки <output id="labelL" for="length">25 см</output></label><input class="sl" id="length" type="range" min="25" max="100" step="5" value="25" aria-valuetext="25 сантиметрів"><label for="mass" class="row">Маса тягарця <output id="labelM" for="mass">50 г</output></label><input class="sl" id="mass" type="range" min="25" max="150" step="25" value="50" aria-valuetext="50 грамів"><div class="actions"><button class="primary" id="play" type="button">Пуск</button><button id="reset" type="button" disabled="">Спочатку</button></div><p class="status" id="status" role="status">Почни з 25 см і 50 г. Потім зміни лише один параметр.</p><p class="small">Модель малих коливань без тертя. Довжину міряємо до центра тягарця.</p></section></div>
+<section class="card lab-guide" id="doslid" aria-labelledby="lab-title">
+  <p class="lab-kicker">7 клас · Мінілабораторна</p>
+  <h2 id="lab-title">Від чого залежить період маятника?</h2>
+  <p><strong>Перед початком:</strong> припусти, що змінить період маятника: маса тягарця, довжина нитки чи обидва параметри?</p>
+
+  <h3>Проведи дослід</h3>
+  <ol>
+    <li>Встанови довжину <strong>25 см</strong> і масу <strong>50 г</strong>. Натисни «Пуск». Одне повне коливання — це рух від крайнього положення до іншого й назад. Коли маятник зробить 10 повних коливань і зупиниться, запиши час у зошит.</li>
+    <li>Натисни «Спочатку». Залиш довжину <strong>25 см</strong>, а масу зміни на <strong>100 г</strong>. Знову виміряй час 10 коливань.</li>
+    <li>Натисни «Спочатку». Залиш масу <strong>100 г</strong>, а довжину зміни на <strong>100 см</strong>. Повтори вимірювання.</li>
+  </ol>
+  <p class="lab-note"><strong>Що записати для кожного запуску:</strong> довжину, масу, час 10 коливань і період. Період — це час одного повного коливання: поділи виміряний час на 10.</p>
+
+  <h3>Електронний звіт</h3><style>.report input,.report textarea{width:100%;background:#111d28;color:#eef6ff;border:1px solid #587386;border-radius:6px;padding:8px;font:inherit}.report label{display:block;margin:10px 0}.report table{width:100%;border-collapse:collapse;font-size:.85rem}.report td,.report th{padding:4px;text-align:center;border-bottom:1px solid #345064}.report button{padding:10px;background:#81eed1;color:#10252c;border:0;border-radius:8px;font:inherit;cursor:pointer}.report input[type=number]{min-width:0;padding:5px}</style><div class="report"><label>Прізвище та ім’я, клас <input id="student"></label><label>Моя гіпотеза <textarea id="hyp" rows="2"></textarea></label><table><thead><tr><th>№</th><th>L, см</th><th>m, г</th><th>Час 10 кол., с</th><th>T, с</th></tr></thead><tbody id="measure"></tbody></table><p><button id="record" disabled>Записати вимірювання</button> <button id="clearRows">Очистити таблицю</button></p><p class="small">Період обчисли самостійно: час 10 коливань поділи на 10.</p></div>
+  <ul>
+    <li>У дослідах 1 і 2 що ти змінив, а що залишив незмінним? Чи змінився період?</li>
+    <li>Порівняй досліди 2 і 3: у скільки разів збільшилась довжина? А період?</li>
+    <li>Який параметр вплинув на період у цій моделі? На які вимірювання ти спираєшся? Чи справдилося твоє припущення?</li>
+  </ul>
+<div class="report"><label>Порівняння дослідів 1 і 2<textarea id="compare1" rows="2"></textarea></label><label>Порівняння дослідів 2 і 3<textarea id="compare2" rows="2"></textarea></label><label>Мій висновок<textarea id="conclusion" rows="3"></textarea></label><button id="exportReport">Зберегти звіт</button></div></section>
+</main>
+<script>'use strict';
+const by=id=>document.getElementById(id);
+const l=by('length'),m=by('mass'),play=by('play'),reset=by('reset');
+const fmt=n=>n.toFixed(2).replace('.',',')+' с';
+const angle=10*Math.PI/180;
+let elapsed=0,last=0,run=false,end=false,frame=0;
+function modelPeriod(){return 2*Math.PI*Math.sqrt(Number(l.value)/100/9.81);}
+function paint(){
+ const T=modelPeriod(), L=Number(l.value), M=Number(m.value);
+ const r=106+(L-25)*1.63;
+ const a=angle*Math.cos(elapsed*2*Math.PI/T);
+ const x=250+r*Math.sin(a),y=51+r*Math.cos(a);
+ const edge=r*Math.sin(angle),base=51+r*Math.cos(angle);
+ by('arc').setAttribute('d','M'+(250-edge)+','+base+' A'+r+','+r+' 0 0 0 '+(250+edge)+','+base);
+ by('vertical').setAttribute('y2',51+r+12);
+ by('string').setAttribute('x2',x);by('string').setAttribute('y2',y);
+ by('bob').setAttribute('cx',x);by('bob').setAttribute('cy',y);by('bob').setAttribute('r',9+Math.sqrt(M)*.85);
+ by('labelL').textContent=L+' см';by('labelM').textContent=M+' г';
+ l.setAttribute('aria-valuetext',L+' сантиметрів');m.setAttribute('aria-valuetext',M+' грамів');
+ by('elapsed').textContent=fmt(elapsed);
+ by('cycles').textContent=(end?10:Math.min(9,Math.floor(elapsed/T+1e-9)))+' / 10';
+ by('period').textContent=end?fmt(T):'—';
+ play.textContent=run?'Пауза':end?'Повторити':elapsed?'Продовжити':'Пуск';
+ reset.disabled=!run&&!elapsed;
+}
+function step(ms){
+ if(!run)return;
+ if(last!==0)elapsed+=(ms-last)/1000;
+ last=ms;const target=10*modelPeriod();
+ if(elapsed>=target){elapsed=target;run=false;end=true;last=0;by('status').textContent='Готово. Зміни лише довжину або лише масу й порівняй.';}
+ paint();if(run)frame=requestAnimationFrame(step);
+}
+function startOver(msg){cancelAnimationFrame(frame);elapsed=0;last=0;run=false;end=false;by('status').textContent=msg;paint();}
+play.addEventListener('click',()=>{
+ if(run){run=false;last=0;cancelAnimationFrame(frame);by('status').textContent='На паузі.';paint();return;}
+ if(end)startOver('Готуємо повтор.');
+ run=true;last=0;by('status').textContent='Рахуємо повні коливання…';paint();frame=requestAnimationFrame(step);
+});
+reset.addEventListener('click',()=>startOver('Можеш повторити дослід або змінити один параметр.'));
+for(const control of [l,m])control.addEventListener('input',()=>startOver('Параметр змінено. Натисни «Пуск».'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&run){run=false;last=0;cancelAnimationFrame(frame);by('status').textContent='На паузі.';paint();}});
+paint();
+const record=by('record'),measure=by('measure');function syncRecord(){record.disabled=!end||record.dataset.saved==='yes'};const observer=new MutationObserver(syncRecord);observer.observe(by('cycles'),{childList:true,subtree:true});for(const c of [l,m,reset,play])c.addEventListener('click',()=>{if(!end)record.dataset.saved='no';syncRecord()});for(const c of [l,m])c.addEventListener('input',()=>{record.dataset.saved='no';syncRecord()});record.onclick=()=>{if(!end)return;const tr=measure.insertRow();[measure.rows.length,l.value,m.value,elapsed.toFixed(2)].forEach(v=>tr.insertCell().textContent=v);const inp=document.createElement('input');inp.type='number';inp.step='0.01';inp.min='0';inp.setAttribute('aria-label','Обчислений період, секунди');tr.insertCell().append(inp);record.dataset.saved='yes';syncRecord()};by('clearRows').onclick=()=>{if(confirm('Очистити всі вимірювання?')){measure.replaceChildren();record.dataset.saved='no';syncRecord()}};by('exportReport').onclick=()=>{const lines=['Маятник — електронний лабораторний звіт','Учень: '+by('student').value,'Гіпотеза: '+by('hyp').value,'№ | L, см | m, г | час 10 кол., с | T, с',...Array.from(measure.rows).map(tr=>Array.from(tr.cells).map(td=>td.querySelector('input')?.value??td.textContent).join(' | ')),'Порівняння 1 і 2: '+by('compare1').value,'Порівняння 2 і 3: '+by('compare2').value,'Висновок: '+by('conclusion').value];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='pendulum-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script></body></html>

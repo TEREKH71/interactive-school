@@ -5,10 +5,11 @@
 <title>Плаває чи тоне? · Я досліджую світ</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e9f8fd;color:#102b3a;font:clamp(17px,2.2vw,25px)/1.4 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(10px,2.4vw,24px)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a,button{touch-action:manipulation}a{color:#144461;min-height:48px;display:inline-flex;align-items:center}button{font:inherit;font-weight:750;min-height:54px;padding:8px 16px;border:2px solid #15537a;border-radius:16px;background:white;color:#113d5a;cursor:pointer}button:disabled{opacity:.7;cursor:default}button:focus-visible,a:focus-visible{outline:4px solid #b03f00;outline-offset:4px}h1{margin:4px 0;font-size:clamp(30px,5vw,60px);line-height:1.12}p{margin:6px 0}.card{margin:12px 0;background:#fff;border-radius:24px;padding:clamp(12px,2vw,22px);box-shadow:0 6px 20px #14507618}.round{color:#205778;font-weight:700}.scene{position:relative;height:clamp(146px,27dvh,260px);overflow:hidden;isolation:isolate;border-radius:18px;background:#f2fbfd;border:2px solid #9dd3df;margin:10px 0}.water{position:absolute;inset:42% 0 0;background:linear-gradient(#85e0f4,#42aacc);border-top:4px solid #27a0c4}.water:after{content:"";position:absolute;inset:16% 0;background:repeating-linear-gradient(transparent 0 23px,#fff3 23px 25px)}.object{position:absolute;top:21%;left:50%;width:clamp(62px,9vw,108px);transform:translate(-50%,-50%);transition:top .68s ease-in-out;line-height:1.1;font-size:clamp(48px,7.5vw,80px);text-align:center;z-index:1}.object svg{width:100%;display:block}.scene[data-result=float] .object{top:41%}.scene[data-result=sink] .object{top:80%}.scene.reset .object{transition:none}h2{font-size:clamp(24px,4vw,42px);margin:6px 0;line-height:1.15}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.choices button{min-height:clamp(64px,9dvh,100px);font-size:clamp(20px,3vw,34px);background:#daf5fc}.choices button+button{background:#fceacb;border-color:#80531d;color:#54320e}.choices button[aria-pressed=true]{box-shadow:inset 0 0 0 4px currentColor}.feedback{min-height:3em}.feedback b{display:block}.next{background:#154c72;color:white;min-width:min(100%,200px)}[hidden]{display:none!important}.teacher{font-size:.88em}.teacher summary{min-height:48px;padding:10px 0;cursor:pointer}@media(max-width:390px){button{padding:7px 9px}.choices{gap:7px}}@media(prefers-reduced-motion:reduce){.object{transition:none}}
+.board-wide main{max-width:1440px}.board-wide .scene{height:clamp(125px,25dvh,235px)}.board-wide .choices button,.board-wide .next{min-height:clamp(64px,9dvh,100px)}
 </style>
 </head>
 <body><main>
-<header><a href="../">← До ігор</a><button id="board" type="button">⛶ На дошку</button></header>
+<header><a href="../">← До ігор</a><button id="board" type="button" aria-pressed="false">⛶ На дошку</button></header>
 <h1>Плаває чи тоне?</h1>
 <p>Вгадай, що станеться з предметом у воді. Потім перевір свій прогноз.</p>
 <section class="card" aria-label="Дослід">
@@ -85,9 +86,23 @@ sound.addEventListener("click",()=>{
  try {audio=audio||new Audio();}catch{sound.textContent="Звук недоступний";sound.disabled=true;return;}
  enabled=!enabled;sound.setAttribute("aria-pressed",String(enabled));sound.textContent=enabled?"🔊 Звук увімкнено":"🔇 Звук вимкнено";if(enabled)chime();
 });
-if(!document.fullscreenEnabled){board.hidden=true;}else{
- board.addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{board.textContent="Повний екран недоступний";}});
- document.addEventListener("fullscreenchange",()=>{board.textContent=document.fullscreenElement?"⛶ Вийти з повного екрана":"⛶ На дошку";});
+let boardFallback=false;
+function refreshBoard(){
+ const active=!!document.fullscreenElement||boardFallback;
+ document.body.classList.toggle("board-wide",active);
+ board.setAttribute("aria-pressed",String(active));
+ board.textContent=active?"Згорнути екран":"⛶ На дошку";
 }
+board.addEventListener("click",async()=>{
+ try{
+  if(boardFallback){boardFallback=false;return;}
+  if(document.fullscreenElement){await document.exitFullscreen();return;}
+  if(document.fullscreenEnabled!==false&&typeof document.documentElement.requestFullscreen==="function"){
+   try{await document.documentElement.requestFullscreen();return;}catch{}
+  }
+  boardFallback=true;
+ } finally {refreshBoard();}
+});
+document.addEventListener("fullscreenchange",refreshBoard);
 render();
 </script></body></html>

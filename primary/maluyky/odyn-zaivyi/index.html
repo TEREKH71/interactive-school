@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#163a42">
+<meta name="description" content="Дитяча гра українською: знайди одну зайву картинку.">
+<title>Один зайвий</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="rounds.js"></script><script defer src="game.js"></script>
+</head>
+<body>
+<main>
+ <header class="top"><span class="tag"><span aria-hidden="true">●</span> Гра для малюків</span><button id="sound" type="button" aria-pressed="true" aria-label="Звук увімкнено"><span aria-hidden="true">🔊</span> Звук</button></header>
+ <section class="board" aria-labelledby="title">
+  <div class="progress" id="progress" aria-label="Хід гри"></div>
+  <h1 id="title">Один зайвий</h1>
+  <p class="instruction" id="instruction">Дві картинки схожі. Яка зайва?</p>
+  <div class="cards" id="cards"></div>
+  <button class="primary" id="start" type="button">▶ Почати гру</button>
+  <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+  <div class="actions" id="actions" hidden>
+   <button class="secondary" id="repeat" type="button">🔊 Послухати</button>
+   <button class="primary" id="next" type="button" hidden>Далі</button>
+  </div>
+ </section>
+ <footer>Грай у своєму темпі.</footer>
+</main>
+</body></html>

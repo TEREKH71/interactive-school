@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#eaf7ff">
+<title>Цифрята · Гра з цифрами</title>
+<meta name="description" content="Дві прості ігри з українським озвученням для знайомства з цифрами.">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<main class="board">
+  <header class="hero">
+    <div class="mascot" aria-hidden="true"><svg viewBox="0 0 120 100"><ellipse cx="58" cy="56" rx="44" ry="28" fill="#ffcc55" transform="rotate(-8 58 56)"/><path d="M26 53C12 35 10 24 17 21q11-5 23 22M75 34q12-25 25-22c9 1 5 19-6 31" fill="#ffcc55"/><circle cx="44" cy="54" r="4.5" fill="#24346c"/><circle cx="74" cy="51" r="4.5" fill="#24346c"/><ellipse cx="32" cy="63" rx="7" ry="4" fill="#fa8a81"/><ellipse cx="86" cy="59" rx="7" ry="4" fill="#fa8a81"/><path d="M52 64q7 8 14-1" fill="none" stroke="#24346c" stroke-width="3" stroke-linecap="round"/><path d="M103 47v14m-7-7h14M12 66v10m-5-5h10M72 85v10m-5-5h10" stroke="#546be1" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div><h1>Цифрята</h1><p>Почуй цифру. Знайди її!</p></div>
+  </header>
+  <nav aria-label="Режим гри">
+    <button id="learn" type="button" aria-pressed="true"><span aria-hidden="true">👆</span> Торкнись і слухай</button>
+    <button id="play" type="button" aria-pressed="false"><span aria-hidden="true">👂</span> Послухай і знайди</button>
+  </nav>
+  <section aria-labelledby="prompt">
+    <h2 id="prompt">Торкнись цифри</h2>
+    <div id="listen-wrap" hidden><button id="listen" type="button"><span aria-hidden="true">🔊</span> <span id="listen-label">Послухати</span></button></div>
+    <div id="cards" class="cards"></div>
+    <div id="picture" class="picture" aria-hidden="true"></div>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <div id="progress" class="progress" hidden></div>
+    <button id="next" type="button" hidden>Наступна цифра</button>
+  </section>
+  <footer><button id="range" type="button" aria-pressed="false">Усі цифри: 0–9</button><p id="sound-note" hidden></p></footer>
+</main>
+</body></html>

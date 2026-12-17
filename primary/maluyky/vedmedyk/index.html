@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174648"><meta name="description" content="Дитяча гра українською про слова на, під, у та поруч."><title>Де сховався ведмедик?</title><link rel="stylesheet" href="style.css"><script src="game.js" defer></script></head>
+<body><main>
+<header><a href="../">Усі ігри</a><button id="sound" aria-pressed="true">🔊 Звук</button></header>
+<section class="board" aria-labelledby="title">
+ <div id="pips" aria-label="Хід гри"></div>
+ <h1 id="title">Де сховався ведмедик?</h1>
+ <p id="prompt">Послухай, куди посадити ведмедика, і торкнися цього місця.</p>
+ <div class="scene" id="scene">
+  <div id="furniture" aria-hidden="true"></div>
+  <div id="spots"></div>
+ </div>
+ <p id="feedback" role="status" aria-live="polite"></p>
+ <div class="actions">
+  <button class="primary" id="start">Почати гру 🧸</button><button id="listen" hidden>🔊 Послухати</button><button class="primary" id="next" hidden>Далі</button>
+ </div>
+</section>
+</main></body></html>

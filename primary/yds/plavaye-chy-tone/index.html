@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Плаває чи тоне? · Я досліджую світ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9f8fd;color:#102b3a;font:clamp(17px,2.2vw,25px)/1.4 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(10px,2.4vw,24px)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a,button{touch-action:manipulation}a{color:#144461;min-height:48px;display:inline-flex;align-items:center}button{font:inherit;font-weight:750;min-height:54px;padding:8px 16px;border:2px solid #15537a;border-radius:16px;background:white;color:#113d5a;cursor:pointer}button:disabled{opacity:.7;cursor:default}button:focus-visible,a:focus-visible{outline:4px solid #b03f00;outline-offset:4px}h1{margin:4px 0;font-size:clamp(30px,5vw,60px);line-height:1.12}p{margin:6px 0}.card{margin:12px 0;background:#fff;border-radius:24px;padding:clamp(12px,2vw,22px);box-shadow:0 6px 20px #14507618}.round{color:#205778;font-weight:700}.scene{position:relative;height:clamp(146px,27dvh,260px);overflow:hidden;isolation:isolate;border-radius:18px;background:#f2fbfd;border:2px solid #9dd3df;margin:10px 0}.water{position:absolute;inset:42% 0 0;background:linear-gradient(#85e0f4,#42aacc);border-top:4px solid #27a0c4}.water:after{content:"";position:absolute;inset:16% 0;background:repeating-linear-gradient(transparent 0 23px,#fff3 23px 25px)}.object{position:absolute;top:21%;left:50%;width:clamp(62px,9vw,108px);transform:translate(-50%,-50%);transition:top .68s ease-in-out;line-height:1.1;font-size:clamp(48px,7.5vw,80px);text-align:center;z-index:1}.object svg{width:100%;display:block}.scene[data-result=float] .object{top:41%}.scene[data-result=sink] .object{top:80%}.scene.reset .object{transition:none}h2{font-size:clamp(24px,4vw,42px);margin:6px 0;line-height:1.15}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.choices button{min-height:clamp(64px,9dvh,100px);font-size:clamp(20px,3vw,34px);background:#daf5fc}.choices button+button{background:#fceacb;border-color:#80531d;color:#54320e}.choices button[aria-pressed=true]{box-shadow:inset 0 0 0 4px currentColor}.feedback{min-height:3em}.feedback b{display:block}.next{background:#154c72;color:white;min-width:min(100%,200px)}[hidden]{display:none!important}.teacher{font-size:.88em}.teacher summary{min-height:48px;padding:10px 0;cursor:pointer}@media(max-width:390px){button{padding:7px 9px}.choices{gap:7px}}@media(prefers-reduced-motion:reduce){.object{transition:none}}
+</style>
+</head>
+<body><main>
+<header><a href="../">← До ігор</a><button id="board" type="button">⛶ На дошку</button></header>
+<h1>Плаває чи тоне?</h1>
+<p>Вгадай, що станеться з предметом у воді. Потім перевір свій прогноз.</p>
+<section class="card" aria-label="Дослід">
+<div class="round" id="round"></div>
+<h2 id="name"></h2>
+<div class="scene" id="scene" aria-hidden="true"><div class="water"></div><div class="object" id="object"></div></div>
+<div class="choices" id="choices">
+<button type="button" id="float" aria-pressed="false">↑ Плаває</button>
+<button type="button" id="sink" aria-pressed="false">↓ Тоне</button>
+</div>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+<footer><button class="next" id="next" type="button" hidden>Далі →</button><button id="sound" type="button" aria-pressed="false">🔇 Звук вимкнено</button></footer>
+</section>
+<details class="teacher"><summary>Питання для обговорення</summary><p>Чому кулька з фольги потонула, а човник із тієї самої фольги плавав? Що зміниться, якщо човник наповниться водою? У грі показано модель досліду, а не справжні вимірювання.</p></details>
+</main>
+<script>
+"use strict";
+const foilBall='<svg viewBox="0 0 100 78" aria-hidden="true"><path d="M20 39 30 18 57 12 77 26 81 50 63 66 35 62Z" fill="#cbd5e1" stroke="#475569" stroke-width="4"/><path d="m30 18 20 21 27-13M50 39l13 27M20 39l30 0 31 11" fill="none" stroke="#64748b" stroke-width="3"/></svg>';
+const foilBoat='<svg viewBox="0 0 100 78" aria-hidden="true"><path d="m10 33 18 30h44l18-30-18 8H28Z" fill="#aab9c9" stroke="#475569" stroke-width="4"/><path d="m10 33 24-10h33l23 10-18 8H28Z" fill="#e2e8f0" stroke="#475569" stroke-width="4"/></svg>';
+const objects=[
+ {name:"Пінг-понгова кулька",image:"🏓",result:"float",why:"Усередині кульки є повітря."},
+ {name:"Камінчик",image:"🪨",result:"sink",why:"Камінчик опустився на дно."},
+ {name:"Корок",image:'<svg viewBox="0 0 100 78" aria-hidden="true"><path d="M27 20h46l-6 43H33Z" fill="#c58f57" stroke="#794b24" stroke-width="4"/><ellipse cx="50" cy="20" rx="23" ry="8" fill="#e6b882" stroke="#794b24" stroke-width="4"/><path d="m41 41 5 3m12 7 5-3" stroke="#85502a" stroke-width="3"/></svg>',result:"float",why:"Корок залишився на поверхні."},
+ {name:"Сталева ложка",image:"🥄",result:"sink",why:"Суцільна сталева ложка опустилася на дно."},
+ {name:"Щільно зім’ята кулька з фольги",image:foilBall,result:"sink",why:"Кульку сильно стиснули, і всередині майже не лишилося повітря."},
+ {name:"Човник із такої самої фольги",image:foilBoat,result:"float",why:"Форма човника допомагає йому триматися на воді, доки вода не потрапить усередину."}
+];
+objects[0].image='<svg viewBox="0 0 100 78" aria-hidden="true"><circle cx="50" cy="40" r="29" fill="#fff" stroke="#6881a0" stroke-width="5"/><path d="M34 37a17 17 0 0 1 15-14" fill="none" stroke="#d4e7f7" stroke-width="4" stroke-linecap="round"/></svg>';
+const el=id=>document.getElementById(id);
+const round=el("round"),name=el("name"),scene=el("scene"),object=el("object"),choices=el("choices"),float=el("float"),sink=el("sink"),feedback=el("feedback"),next=el("next"),board=el("board"),sound=el("sound");
+let i=0, locked=false, enabled=false, audio;
+function render(){
+ locked=false;
+ scene.classList.add("reset"); scene.dataset.result=""; scene.hidden=false;
+ round.textContent="Дослід "+(i+1)+" із "+objects.length;
+ const item=objects[i];name.textContent=item.name;object.innerHTML=item.image;
+ choices.hidden=false;feedback.textContent="";next.hidden=true;
+ for(const btn of [float,sink]){btn.disabled=false;btn.setAttribute("aria-pressed","false");}
+ requestAnimationFrame(()=>scene.classList.remove("reset"));
+}
+function chime(){
+ if(!enabled||!audio)return;
+ try {
+  void audio.resume().catch(()=>{});
+  [660,880].forEach((freq,j)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+j*.11;o.frequency.value=freq;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.21);});
+ } catch {}
+}
+function check(guess){
+ if(locked)return;locked=true;
+ const item=objects[i];scene.dataset.result=item.result;
+ float.disabled=sink.disabled=true;
+ (guess==="float"?float:sink).setAttribute("aria-pressed","true");
+ const lead=document.createElement("b");lead.textContent=(guess===item.result?"Молодець! ":"Перевірмо прогноз. ")+(item.result==="float"?"Предмет плаває.":"Предмет тоне.");
+ feedback.replaceChildren(lead,document.createTextNode(item.why));
+ next.hidden=false;next.textContent=i===objects.length-1?"Підсумок →":"Наступний предмет →";
+ if(guess===item.result)chime();
+}
+function advance(){
+ if(i===objects.length){i=0;render();return;}
+ if(!locked)return;
+ i++;
+ if(i<objects.length){render();return;}
+ scene.hidden=choices.hidden=true;round.textContent="Усі шість дослідів виконано";
+ name.textContent="Форма має значення!";
+ feedback.textContent="Кулька й човник були з однакової фольги. Кулька потонула, а човник плавав. Що станеться, якщо в човник набрати води?";
+ next.textContent="↻ Зіграти ще";
+}
+float.addEventListener("click",()=>check("float"));
+sink.addEventListener("click",()=>check("sink"));
+next.addEventListener("click",advance);
+sound.addEventListener("click",()=>{
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio){sound.textContent="Звук недоступний";sound.disabled=true;return;}
+ try {audio=audio||new Audio();}catch{sound.textContent="Звук недоступний";sound.disabled=true;return;}
+ enabled=!enabled;sound.setAttribute("aria-pressed",String(enabled));sound.textContent=enabled?"🔊 Звук увімкнено":"🔇 Звук вимкнено";if(enabled)chime();
+});
+if(!document.fullscreenEnabled){board.hidden=true;}else{
+ board.addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{board.textContent="Повний екран недоступний";}});
+ document.addEventListener("fullscreenchange",()=>{board.textContent=document.fullscreenElement?"⛶ Вийти з повного екрана":"⛶ На дошку";});
+}
+render();
+</script></body></html>

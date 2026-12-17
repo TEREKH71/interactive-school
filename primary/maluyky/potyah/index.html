@@ -1,0 +1,9 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174348"><meta name="description" content="Перший рівень гри: обери вагон такого самого кольору."><title>Продовж потяг</title><link rel="stylesheet" href="style.css"><script src="game.js" defer></script></head>
+<body><main><header><a href="../">Усі ігри</a><button id="sound" aria-pressed="true">🔊 Звук</button></header>
+<section aria-labelledby="title" class="game"><div class="tag">Рівень 1 · Однакові кольори</div><h1 id="title">Продовж потяг</h1>
+<div id="pips" aria-label="Хід гри"></div><p id="prompt">Знайди вагон такого самого кольору.</p>
+<div class="landscape"><div class="cloud" aria-hidden="true"></div><div id="train" aria-label="Потяг"></div></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<div id="choices" aria-label="Вагони на вибір"></div>
+<div class="actions"><button class="primary" id="start">Почати гру 🚂</button><button id="listen" hidden>🔊 Повторити</button><button class="primary" id="again" hidden>Зіграти ще</button></div>
+</section></main></body></html>

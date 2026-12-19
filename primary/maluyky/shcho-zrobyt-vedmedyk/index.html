@@ -32,6 +32,8 @@ rounds.push(...[["home","Вдома","Руки брудні, а час їсти.
  return {id,place,question,scene:vignette(id,scene),result:vignette(id,result,true),why,options:[1,2,4,7,8,11,12,15].includes(i)?[negative,positive]:[positive,negative]};
 }));
 
+function shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;}
+function shuffleGame(){shuffle(rounds);rounds.forEach(r=>shuffle(r.options));}
 let index=0,locked=false,enabled=true,timer;
 const audio=$('praise');
 function drawDots(done){$('dots').innerHTML=rounds.map((_,k)=>'<span aria-hidden="true" class="dot '+(k<index||done?'done':k===index?'current':'')+'"></span>').join('');$('counter').textContent = (done?rounds.length:index+1)+' / '+rounds.length;$('dots').setAttribute('aria-label',done?'Пройдено всі '+rounds.length+' ситуацій':'Ситуація '+(index+1)+' з '+rounds.length);}
@@ -56,7 +58,8 @@ function pick(button,ok){
   timer=setTimeout(()=>{index++;if(index<rounds.length)show(true);else{$('play').hidden=true;$('finish').hidden=false;drawDots(true);$('endtitle').focus({preventScroll:true});}},1500);
 }
 $('sound').addEventListener('click',()=>{enabled=!enabled;$('sound').setAttribute('aria-pressed',String(enabled));$('sound').textContent=enabled?'🔊 Звук':'🔇 Без звуку';if(!enabled)audio.pause();});
-$('restart').addEventListener('click',()=>{clearTimeout(timer);index=0;show(true);});
+$('restart').addEventListener('click',()=>{clearTimeout(timer);index=0;shuffleGame();show(true);});
+shuffleGame();
 show();
 
 </script></body></html>

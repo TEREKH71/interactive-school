@@ -7,15 +7,15 @@
 <meta name="description" content="Дитяча гра українською: знайди одну зайву картинку.">
 <title>Один зайвий</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="rounds.js"></script><script defer src="game.js?v=short-audio"></script>
-</head>
+<script defer src="rounds.js?v=levels2"></script><script defer src="game.js?v=levels2"></script>
+<style>.secondary[aria-pressed=true]{background:#ffce63}.card:nth-child(4){background:#fbd5e3}.progress{flex-wrap:wrap}@media(max-width:480px){.card .icon{font-size:clamp(1.8rem,9vw,4rem)}.card .name{font-size:.75rem}}</style></head>
 <body>
 <main>
  <header class="top"><span class="tag"><span aria-hidden="true">●</span> Гра для малюків</span><button id="sound" type="button" aria-pressed="true" aria-label="Звук увімкнено"><span aria-hidden="true">🔊</span> Звук</button></header>
  <section class="board" aria-labelledby="title">
   <div class="progress" id="progress" aria-label="Хід гри"></div>
   <h1 id="title">Один зайвий</h1>
-  <p class="instruction" id="instruction">Дві картинки схожі. Яка зайва?</p>
+  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button class="secondary" id="easy" aria-pressed="true">⭐ Легкий</button><button class="secondary" id="hard" aria-pressed="false">⭐⭐ Складніший</button></div><p class="instruction" id="instruction">Дві картинки схожі. Яка зайва?</p>
   <div class="cards" id="cards"></div>
   <button class="primary" id="start" type="button">▶ Почати гру</button>
   <div class="feedback" id="feedback" role="status" aria-live="polite"></div>

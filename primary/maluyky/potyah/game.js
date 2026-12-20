@@ -21,20 +21,20 @@ function stop(){
   seq++;clearTimeout(timer);clearTimeout(motionTimer);
   if(current){current.onended=null;current.onerror=null;current.pause();current=null}
 }
-function play(file,done=null,moveAfter=null){
+function play(file,done=null,moveAfter=null,after=null){
   stop();const t=seq;let completed=false;
   const move=()=>{if(t===seq)e('train').classList.add('depart');};
   function finish(){
     if(t!==seq||completed)return;completed=true;clearTimeout(timer);clearTimeout(motionTimer);
-    if(done){move();timer=setTimeout(()=>{if(t===seq)done()},250);}
+    if(done){move();timer=setTimeout(()=>{if(t===seq)done()},250);}else if(after){after();}
   }
   function fallback(){
     if(t!==seq||completed)return;
     clearTimeout(timer);clearTimeout(motionTimer);
     if(sound)e('feedback').textContent='Якщо не чутно звуку, натисни «Перевірити звук».';
-    if(done){motionTimer=setTimeout(move,450);timer=setTimeout(finish,1500)}
+    if(done){motionTimer=setTimeout(move,450);timer=setTimeout(finish,1500)}else if(after){finish()}
   }
-  if(!sound){if(done){motionTimer=setTimeout(move,650);timer=setTimeout(finish,1890);}return;}
+  if(!sound){if(done){motionTimer=setTimeout(move,650);timer=setTimeout(finish,1890);}else if(after){after()}return;}
   current=player;current.src='audio/'+file+'.mp3';current.volume=1;current.onended=finish;current.onerror=fallback;
   current.play().then(()=>{
     if(t!==seq||completed)return;
@@ -64,21 +64,21 @@ function draw(){
  if(!started)return;
  for(const k of color.opts){const b=document.createElement('button');b.className='choice';b.type='button';b.disabled=solved;b.setAttribute('aria-label',colors[k].label+' вагон');b.innerHTML=art(k);const label=document.createElement('span');label.textContent=colors[k].label;b.append(label);if(solved&&k===round)b.classList.add('good');b.addEventListener('click',()=>pick(k,b));choices.append(b);}
 }
-function begin(){round=0;started=true;solved=false;ended=false;e('feedback').textContent='';draw();play('ask')}
+function begin(){round=0;started=true;solved=false;ended=false;e('feedback').textContent='';draw();play('01')}
 function advance(){
- if(round===colors.length-1){ended=true;e('feedback').textContent=voice.finish;draw();play('finish');return}
- round++;solved=false;e('feedback').textContent='';draw();play('ask');
+ if(round===colors.length-1){ended=true;e('feedback').textContent=voice.finish;draw();play('09');return}
+ round++;solved=false;e('feedback').textContent='';draw();play('01');
 }
 function pick(k,b){
  if(solved||ended||!started)return;
- if(k!==round){b.classList.add('try');e('feedback').textContent=voice.retry;play('retry');return;}
- solved=true;e('feedback').textContent='Молодець! '+colors[k].label+' вагон причепився.';draw();play('ride-'+round,advance,rideStart[round]);
+ if(k!==round){b.classList.add('try');e('feedback').textContent=voice.retry;play('02');return;}
+ solved=true;e('feedback').textContent='Молодець! '+colors[k].label+' вагон причепився.';draw();play(String(round+3).padStart(2,'0'),null,null,()=>play('train-ride',advance,0));
 }
-e('start').addEventListener('click',begin);e('again').addEventListener('click',begin);e('listen').addEventListener('click',()=>{if(!solved)play('ask')});
+e('start').addEventListener('click',begin);e('again').addEventListener('click',begin);e('listen').addEventListener('click',()=>{if(!solved)play('01')});
 e('sound').addEventListener('click',()=>{
  sound=!sound;e('sound').setAttribute('aria-pressed',String(sound));e('sound').textContent=sound?'🔊 Звук':'🔇 Тихо';
- if(solved&&!ended){play('ride-'+round,advance,rideStart[round]);return}
- if(!sound)stop();else play(ended?'finish':'ask');
+ if(solved&&!ended){play(String(round+3).padStart(2,'0'),null,null,()=>play('train-ride',advance,0));return}
+ if(!sound)stop();else play(ended?'09':'01');
 });
 e('test-sound').addEventListener('click',()=>{
  if(solved&&!ended)return;

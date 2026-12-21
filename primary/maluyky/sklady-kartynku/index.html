@@ -1,0 +1,251 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Склади прості дитячі картинки з 4, 6 або 9 прямокутних деталей."><title>Склади картинку</title><style>
+*{box-sizing:border-box}html{font-family:system-ui,sans-serif;color:#242953;background:#f3f0ff}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 95% 3%,#e2dcff 0,transparent 55%),radial-gradient(ellipse at 2% 98%,#caf1ee 0,transparent 52%),#f6f3ff}button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #23184e;outline-offset:3px}main{width:min(100%,1050px);margin:auto;padding:clamp(14px,3vw,32px)}h1{margin:0;font-size:clamp(32px,7vw,57px);line-height:1.02;letter-spacing:-.05em}h2{font-size:16px;margin:0 0 7px}.subtitle{font-size:clamp(16px,2.3vw,20px);margin:8px 0 0}.header,.top,.footer,.toolset{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.header,.top,.footer{justify-content:space-between}.top{margin:15px 0}.tag,.mode select,.btn,.level{background:#fff;padding:9px 12px;border:0;border-radius:12px;font-weight:750;min-height:44px}.btn{box-shadow:0 2px 9px #32215817}.levels{display:flex;gap:5px;background:#fff;border-radius:15px;padding:4px}.level[aria-pressed=true]{background:#5735bc;color:#fff}.mode{display:flex;gap:7px;align-items:center}.mode select{border:2px solid #e5ddfb;appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23242953' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 9px center/15px}.play{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(14px,3vw,27px);align-items:start}.panel{background:#fff;padding:clamp(10px,2vw,16px);border-radius:21px;box-shadow:0 5px 20px #2e23531c}.board,.tray{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px}.board{aspect-ratio:6/5;grid-template-rows:repeat(var(--rows),minmax(0,1fr));padding:4px;border:2px solid #d6c9f4;background:#ded4f8;border-radius:7px}.slot,.piece{min-width:0;min-height:0;border:0;border-radius:0;padding:0}.slot{background:#faf7ff;position:relative}.slot.hint-slot{background:#f4ecff}.slot.placed{background-color:#fff;cursor:default}.slot.wrong{box-shadow:inset 0 0 0 4px #e08238}.tile{background-repeat:no-repeat;background-size:calc(var(--cols) * 100%) calc(var(--rows) * 100%);background-position:var(--x) var(--y)}.panel.tray-panel{background:#fff9ed}.tray{gap:8px}.piece{aspect-ratio:calc(6 * var(--rows) / (5 * var(--cols)));background-color:#e8e3f6;box-shadow:0 3px 0 #17105340}.piece[aria-pressed=true]{outline:3px solid #6333dc;outline-offset:2px;transform:translateY(-2px)}.piece.used{visibility:hidden}.tray .piece:focus-visible[aria-pressed=true]{outline:3px solid #19113e}.status{margin:10px 0;min-height:1.55em;font-size:clamp(16px,2.7vw,22px);font-weight:800}.win{color:#14704c}.preview{display:flex;align-items:center;gap:9px;margin:0 0 10px}.preview img{width:84px;aspect-ratio:6/5;object-fit:cover;border-radius:7px;border:1px solid #e6def5}.board.complete{gap:0}.board-label{display:flex;align-items:center;justify-content:space-between;gap:4px}.board-label .tag{min-height:0;padding:5px 8px;background:#f0eaff;font-size:14px}.wide{width:min(100%,1230px)}main:fullscreen{overflow:auto;background:#f5f0ff;width:100%;max-width:none}.footer{margin-top:7px}
+@media(max-width:600px){main{padding:12px}.top{gap:9px;margin:11px 0}.play{grid-template-columns:minmax(0,1fr);gap:10px}.panel{padding:9px}.board{width:min(100%,42svh);margin:auto}.tray{width:min(100%,54svh);margin:auto}.tray-panel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}.preview{display:block;align-self:center;margin:0}.preview img{width:clamp(48px,15vw,75px)}.preview h2{font-size:14px}.tray:has(.piece:nth-child(4):last-child){max-width:210px}.subtitle{margin-top:5px}}
+@media(prefers-reduced-motion:reduce){.piece[aria-pressed=true]{transform:none}}
+.slot[aria-pressed=true]{outline:3px solid #6333dc;outline-offset:-3px;z-index:1}.btn:disabled{opacity:.55;cursor:default;box-shadow:none}.slot.wrong{box-shadow:inset 0 0 0 3px #d47b21}.slot.placed{opacity:1}.board-label{min-height:30px}.board{position:relative}.board .living{position:absolute;inset:4px;z-index:1;pointer-events:none;border-radius:3px;overflow:hidden}.living svg{display:block;width:100%;height:100%}.to-menu{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;margin:0 0 12px;background:#fff;color:#33236b;border-radius:12px;font-weight:750;text-decoration:none;box-shadow:0 2px 9px #3221581a}.to-menu:focus-visible{outline:3px solid #33236b;outline-offset:3px}</style></head><body><main id="app"><nav aria-label="Навігація"><a class="to-menu" href="../">До меню ігор</a></nav><header class="header"><div><h1>Склади картинку</h1><p class="subtitle">Торкнись деталі, а потім її місця на полі.</p></div><button id="sound" type="button" class="btn" aria-label="Звук" aria-pressed="true">🔊</button></header>
+<div class="top"><span id="level" class="tag"></span><span id="progress" class="tag"></span></div>
+<div class="play"><section class="panel"><div class="board-label"><h2>Ігрове поле</h2><span id="count" class="tag"></span></div><div id="board" class="board" role="group" aria-label="Місця для деталей"></div></section>
+<section class="panel tray-panel"><div class="preview"><h2 id="picture">Зразок</h2><img id="preview" alt=""></div><div id="tray" class="tray" role="group" aria-label="Перемішані деталі"></div></section></div>
+<p id="status" class="status" role="status" aria-atomic="true"></p><div class="footer"><div class="toolset"><button type="button" class="btn" id="wide" aria-pressed="false">На дошку</button><button type="button" class="btn" id="reset">Почати спочатку</button><button type="button" class="btn put-back" id="put-back" disabled>Повернути деталь</button></div></div>
+</main><script>
+'use strict';
+const cover=(sky,ground,body)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" preserveAspectRatio="none"><rect width="360" height="300" fill="'+sky+'"/><path d="M0 216Q86 176 180 219T360 210V300H0Z" fill="'+ground+'"/>'+body+'</svg>';
+const scenes=[
+ ['Будиночок',cover('#bce7fb','#83d392','<circle cx="59" cy="54" r="25" fill="#ffcb50"/><path d="M269 76q9-16 25-6 13-23 31-5 16-4 21 12-1 12-17 12h-49q-13-2-11-13" fill="white"/><rect x="222" y="73" width="24" height="48" rx="2" fill="#a85854"/><rect x="218" y="69" width="32" height="8" rx="2" fill="#944a51"/><rect x="87" y="130" width="174" height="113" rx="5" fill="#ffd280"/><path d="M66 139L171 48l111 91Z" fill="#ec5a6d"/><rect x="158" y="172" width="41" height="71" rx="4" fill="#a45846"/><rect x="104" y="157" width="36" height="35" rx="3" fill="#57a8ce"/><rect x="216" y="157" width="31" height="29" rx="3" fill="#57a8ce"/><path d="M159 243h40l60 57H123Z" fill="#ffedbc"/><circle cx="307" cy="210" r="24" fill="#3d9d64"/><path d="M306 218v44" stroke="#885b40" stroke-width="8"/><circle cx="47" cy="255" r="8" fill="#fa729c"/>')],
+ ['Кораблик',cover('#bce9fa','#77cde0','<circle cx="303" cy="50" r="25" fill="#ffd158"/><path d="M14 80h84q-2-21-24-17-13-28-35-5Q17 52 14 80" fill="#fff"/><path d="M180 38v164" stroke="#444b7e" stroke-width="7"/><path d="M174 57l-83 113h83Z" fill="#fa6376"/><path d="M188 81l67 89h-67Z" fill="#ffcc5c"/><path d="M67 193h228l-37 60H112Z" fill="#5654b3"/><circle cx="136" cy="216" r="9" fill="#fff3cd"/><circle cx="184" cy="216" r="9" fill="#fff3cd"/><circle cx="232" cy="216" r="9" fill="#fff3cd"/><path d="M1 272q22-13 44 0t44 0m179 4q20-10 40 0t40 0" fill="none" stroke="#fff" opacity=".85" stroke-width="6" stroke-linecap="round"/>')],
+ ['Ракета',cover('#3d4b91','#807ccc','<circle cx="305" cy="60" r="30" fill="#ffd367"/><circle cx="41" cy="50" r="6" fill="#fff"/><circle cx="84" cy="107" r="5" fill="#ffdb7a"/><circle cx="313" cy="149" r="6" fill="#fff"/><circle cx="31" cy="166" r="4" fill="#fff"/><path d="M138 137q-30 18-41 72l57-25m69-47q30 18 41 72l-57-25" fill="#f06676"/><path d="M178 39q-63 39-45 116l16 42h59l18-42q16-77-48-116" fill="#f8f5f3"/><path d="M178 39q-32 20-43 55h86q-11-35-43-55" fill="#ef657d"/><circle cx="180" cy="125" r="24" fill="#78d0f1"/><path d="M154 193h51q-1 37-26 68-22-29-25-68" fill="#ffb249"/><path d="M168 193h24q-1 25-12 41-11-15-12-41" fill="#fff182"/><ellipse cx="65" cy="256" rx="26" ry="9" fill="#655fa9"/><ellipse cx="296" cy="264" rx="40" ry="10" fill="#6560aa"/>')],
+ ['Рибка',cover('#9ee8ef','#67c8c1','<circle cx="83" cy="48" r="13" fill="#ecffff"/><circle cx="47" cy="93" r="9" fill="#ecffff"/><circle cx="290" cy="63" r="9" fill="#dffffa"/><path d="M232 147l83-60v120Z" fill="#ef7f57"/><path d="M63 146q74-101 183 0-101 104-183 0" fill="#ffbd4e"/><path d="M150 93q40-34 61 11m-49 96q32 33 54-16" fill="#f2855b"/><circle cx="111" cy="134" r="13" fill="white"/><circle cx="108" cy="136" r="6" fill="#353157"/><path d="M141 162q-10 14-23 5" fill="none" stroke="#9b4e4f" stroke-width="5" stroke-linecap="round"/><path d="M31 278q-6-41 11-65m3 66q16-34 9-50m244 48q-7-39 18-61m-3 63q22-17 27-42" fill="none" stroke="#329b77" stroke-width="8" stroke-linecap="round"/><ellipse cx="187" cy="271" rx="30" ry="8" fill="#e9e6aa"/>')],
+ ["Яблуко",cover("#ffead7","#ffc888","<path d=\"M181 111q-26-28-54-25-49 2-46 78 8 78 59 84 24 3 40-10 18 12 42 7 50-8 55-83 5-75-45-77-27-2-51 26Z\" fill=\"#ed5861\"/><path d=\"M181 107q2-33-8-55\" stroke=\"#854b3a\" stroke-width=\"11\" stroke-linecap=\"round\"/><path d=\"M187 86q24-47 62-29-10 40-62 29\" fill=\"#54aa64\"/><path d=\"M124 122q-20 14-18 41\" fill=\"none\" stroke=\"#ff9590\" stroke-width=\"11\" stroke-linecap=\"round\"/><circle cx=\"48\" cy=\"72\" r=\"13\" fill=\"#ffd050\"/><circle cx=\"309\" cy=\"110\" r=\"15\" fill=\"#ffdc64\"/><ellipse cx=\"309\" cy=\"258\" rx=\"26\" ry=\"8\" fill=\"#f3a975\"/><ellipse cx=\"58\" cy=\"258\" rx=\"18\" ry=\"6\" fill=\"#f3a975\"/>")],
+ ["Квітка",cover("#dcf7fe","#8ed6a1","<path d=\"M181 132v125\" stroke=\"#45a669\" stroke-width=\"13\"/><path d=\"M180 220q-53 1-65-45 49 1 65 45m0-8q40-47 82-32-13 36-82 32\" fill=\"#4ab876\"/><g fill=\"#f781b4\"><circle cx=\"181\" cy=\"66\" r=\"32\"/><circle cx=\"227\" cy=\"100\" r=\"32\"/><circle cx=\"210\" cy=\"151\" r=\"32\"/><circle cx=\"152\" cy=\"151\" r=\"32\"/><circle cx=\"134\" cy=\"100\" r=\"32\"/></g><circle cx=\"181\" cy=\"111\" r=\"32\" fill=\"#ffd358\"/><circle cx=\"53\" cy=\"73\" r=\"23\" fill=\"#ffe892\"/><circle cx=\"305\" cy=\"115\" r=\"14\" fill=\"#fff\"/><circle cx=\"48\" cy=\"250\" r=\"9\" fill=\"#f1ca5d\"/><circle cx=\"317\" cy=\"254\" r=\"11\" fill=\"#a4e6b2\"/>")],
+ ["Котик",cover("#f8e6ff","#ddbcf0","<path d=\"M102 138 94 55l66 39q24-6 46 0l56-39-5 86q17 80-77 88-88-3-78-91\" fill=\"#e68c4c\"/><path d=\"m105 70 38 29-31 13m137-39-32 27 31 11\" fill=\"#faadba\"/><ellipse cx=\"142\" cy=\"149\" rx=\"8\" ry=\"11\" fill=\"#362e4e\"/><ellipse cx=\"221\" cy=\"149\" rx=\"8\" ry=\"11\" fill=\"#362e4e\"/><path d=\"m170 167 21 0-10 11Z\" fill=\"#6d414a\"/><path d=\"M181 178q-10 16-22 7m22-7q10 16 22 7\" fill=\"none\" stroke=\"#6d414a\" stroke-width=\"4\"/><path d=\"M118 171 70 159m47 25-46 5m168-18 47-14m-47 28 46 5\" fill=\"none\" stroke=\"#684959\" stroke-width=\"4\"/><circle cx=\"43\" cy=\"57\" r=\"16\" fill=\"#ffce78\"/><circle cx=\"302\" cy=\"75\" r=\"14\" fill=\"#ba85e2\"/><circle cx=\"68\" cy=\"253\" r=\"17\" fill=\"#f393b9\"/><path d=\"M280 254q19-23 52 0\" fill=\"none\" stroke=\"#b584d1\" stroke-width=\"7\"/>")],
+ ["Вантажівка",cover("#ccedf9","#76c494","<circle cx=\"68\" cy=\"60\" r=\"24\" fill=\"#ffcd62\"/><path d=\"M271 55h68q-4-15-19-12-10-23-31-9-18 0-18 21\" fill=\"#fff\"/><rect y=\"221\" width=\"360\" height=\"50\" fill=\"#716a91\"/><path d=\"M7 251h59m236 0h48\" stroke=\"#fff1bc\" stroke-width=\"5\"/><rect x=\"47\" y=\"120\" width=\"168\" height=\"99\" rx=\"11\" fill=\"#ffba51\"/><path d=\"M215 146h64l38 41v32H215Z\" fill=\"#e85f79\"/><path d=\"M238 157h31l25 30h-56Z\" fill=\"#a8dff5\"/><g fill=\"#39314e\"><circle cx=\"111\" cy=\"222\" r=\"29\"/><circle cx=\"264\" cy=\"222\" r=\"29\"/></g><g fill=\"#f4ecf0\"><circle cx=\"111\" cy=\"222\" r=\"12\"/><circle cx=\"264\" cy=\"222\" r=\"12\"/></g><rect x=\"65\" y=\"140\" width=\"132\" height=\"10\" rx=\"5\" fill=\"#ffe094\"/>")],
+ ["Зайчик",cover("#f5e5fb","#b3d8af","<ellipse cx=\"139\" cy=\"97\" rx=\"28\" ry=\"67\" fill=\"#fff6e7\"/><ellipse cx=\"217\" cy=\"87\" rx=\"27\" ry=\"61\" fill=\"#fff6e7\"/><ellipse cx=\"140\" cy=\"92\" rx=\"12\" ry=\"45\" fill=\"#f7adbd\"/><ellipse cx=\"218\" cy=\"85\" rx=\"11\" ry=\"42\" fill=\"#f7adbd\"/><ellipse cx=\"180\" cy=\"180\" rx=\"96\" ry=\"71\" fill=\"#fff6e7\"/><circle cx=\"145\" cy=\"169\" r=\"9\" fill=\"#453753\"/><circle cx=\"216\" cy=\"169\" r=\"9\" fill=\"#453753\"/><ellipse cx=\"180\" cy=\"190\" rx=\"13\" ry=\"9\" fill=\"#d56887\"/><circle cx=\"121\" cy=\"196\" r=\"13\" fill=\"#f9bdc9\"/><circle cx=\"240\" cy=\"196\" r=\"13\" fill=\"#f9bdc9\"/><circle cx=\"55\" cy=\"80\" r=\"17\" fill=\"#e0b8ed\"/><circle cx=\"308\" cy=\"55\" r=\"20\" fill=\"#ffdc92\"/><path d=\"m37 245 13-17 7 18m243 12 8-18 15 14\" fill=\"none\" stroke=\"#75b486\" stroke-width=\"6\"/>")],
+ ["Веселка",cover("#d7f4ff","#a7dec2","<g fill=\"none\" stroke-width=\"15\"><path d=\"M57 212a123 123 0 0 1 246 0\" stroke=\"#ee6875\"/><path d=\"M73 212a107 107 0 0 1 214 0\" stroke=\"#ffad54\"/><path d=\"M89 212a91 91 0 0 1 182 0\" stroke=\"#ffdd59\"/><path d=\"M105 212a75 75 0 0 1 150 0\" stroke=\"#68be83\"/><path d=\"M121 212a59 59 0 0 1 118 0\" stroke=\"#638adc\"/></g><path d=\"M19 220q0-24 23-21 13-25 35-8 24-5 24 29Zm240 0q1-23 23-19 10-25 35-10 27-2 28 29Z\" fill=\"#fff\"/><circle cx=\"291\" cy=\"51\" r=\"18\" fill=\"#ffce61\"/><circle cx=\"42\" cy=\"77\" r=\"10\" fill=\"#fff\"/><circle cx=\"153\" cy=\"261\" r=\"9\" fill=\"#f6a9c9\"/><circle cx=\"238\" cy=\"253\" r=\"12\" fill=\"#7acdad\"/>")],
+ ["Метелик",cover("#e3ecff","#aee0b5","<path d=\"M178 148Q126 51 59 75 11 119 107 163 45 186 83 229q52 32 96-64m2-17Q232 51 299 75q48 44-48 88 61 23 23 66-52 32-94-64\" fill=\"#ee7db8\"/><circle cx=\"103\" cy=\"119\" r=\"24\" fill=\"#ffe39a\"/><circle cx=\"253\" cy=\"121\" r=\"24\" fill=\"#fff0a3\"/><circle cx=\"111\" cy=\"207\" r=\"15\" fill=\"#bf76db\"/><circle cx=\"246\" cy=\"207\" r=\"15\" fill=\"#bf76db\"/><ellipse cx=\"180\" cy=\"158\" rx=\"13\" ry=\"65\" fill=\"#524578\"/><path d=\"M176 104q-3-29-26-39m34 39q2-29 27-40\" fill=\"none\" stroke=\"#524578\" stroke-width=\"5\"/><circle cx=\"150\" cy=\"65\" r=\"5\" fill=\"#524578\"/><circle cx=\"211\" cy=\"64\" r=\"5\" fill=\"#524578\"/><circle cx=\"327\" cy=\"47\" r=\"12\" fill=\"#ffd47b\"/><circle cx=\"34\" cy=\"247\" r=\"12\" fill=\"#85bd87\"/>")],
+ ["Жабка",cover("#c4eef3","#86d5a4","<ellipse cx=\"180\" cy=\"221\" rx=\"134\" ry=\"34\" fill=\"#61a9d1\"/><path d=\"M78 185q-3-48 37-62 1-35 34-36 22 0 31 17 10-18 32-18 31 0 36 35 40 17 37 64-5 58-104 58-97 0-103-58\" fill=\"#76bd59\"/><circle cx=\"143\" cy=\"126\" r=\"22\" fill=\"#fff9e9\"/><circle cx=\"216\" cy=\"126\" r=\"22\" fill=\"#fff9e9\"/><circle cx=\"145\" cy=\"130\" r=\"9\" fill=\"#354254\"/><circle cx=\"215\" cy=\"130\" r=\"9\" fill=\"#354254\"/><path d=\"M151 177q29 32 59 0\" fill=\"none\" stroke=\"#366852\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"48\" cy=\"64\" r=\"19\" fill=\"#ffd66b\"/><path d=\"M292 79h51v14h-51Z\" fill=\"#eafcff\"/><ellipse cx=\"45\" cy=\"251\" rx=\"24\" ry=\"7\" fill=\"#a1e1bc\"/><ellipse cx=\"303\" cy=\"251\" rx=\"25\" ry=\"7\" fill=\"#71b9d4\"/>")],
+ ["Повітряна кулька",cover("#dff1ff","#c3e5bc","<path d=\"M183 185q-11 36 8 52t-11 40\" fill=\"none\" stroke=\"#5e5385\" stroke-width=\"6\"/><path d=\"M180 197 162 213h36Z\" fill=\"#e0649e\"/><ellipse cx=\"180\" cy=\"121\" rx=\"77\" ry=\"87\" fill=\"#ed7da9\"/><path d=\"M145 62q-27 17-27 46\" fill=\"none\" stroke=\"#ffc3d8\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M15 108h74q-6-22-24-20-12-17-29-5-18 1-21 25m248 28h79q-10-24-32-21-16-18-32-3-12 5-15 24\" fill=\"#fff\"/><circle cx=\"303\" cy=\"49\" r=\"21\" fill=\"#ffd067\"/><path d=\"m27 262 19-17 15 16m230-4 14-20 17 20\" fill=\"none\" stroke=\"#8bc48f\" stroke-width=\"7\"/>")],
+ ["Ведмедик",cover("#ffe7d8","#f4cba6","<circle cx=\"102\" cy=\"103\" r=\"38\" fill=\"#aa6a49\"/><circle cx=\"260\" cy=\"103\" r=\"38\" fill=\"#aa6a49\"/><circle cx=\"100\" cy=\"102\" r=\"20\" fill=\"#f4b087\"/><circle cx=\"261\" cy=\"102\" r=\"20\" fill=\"#f4b087\"/><ellipse cx=\"180\" cy=\"169\" rx=\"100\" ry=\"76\" fill=\"#bf8055\"/><ellipse cx=\"181\" cy=\"192\" rx=\"47\" ry=\"34\" fill=\"#f2bd89\"/><circle cx=\"142\" cy=\"155\" r=\"9\" fill=\"#503746\"/><circle cx=\"217\" cy=\"155\" r=\"9\" fill=\"#503746\"/><ellipse cx=\"181\" cy=\"179\" rx=\"13\" ry=\"8\" fill=\"#503746\"/><path d=\"M181 185q0 14 14 12m-14-12q-2 14-14 12\" fill=\"none\" stroke=\"#503746\" stroke-width=\"4\"/><circle cx=\"45\" cy=\"55\" r=\"18\" fill=\"#ffd16b\"/><circle cx=\"318\" cy=\"62\" r=\"13\" fill=\"#f9a398\"/><ellipse cx=\"69\" cy=\"257\" rx=\"27\" ry=\"9\" fill=\"#ffe9a4\"/><ellipse cx=\"291\" cy=\"265\" rx=\"22\" ry=\"7\" fill=\"#e0a97e\"/>")],
+ ["Дерево",cover("#cbebff","#9cdb9e","<path d=\"M164 138h31l10 122h-48Z\" fill=\"#9d6447\"/><path d=\"M178 197 129 144m56 42 40-45\" stroke=\"#9d6447\" stroke-width=\"13\"/><g fill=\"#60b772\"><circle cx=\"116\" cy=\"128\" r=\"48\"/><circle cx=\"178\" cy=\"90\" r=\"63\"/><circle cx=\"239\" cy=\"128\" r=\"50\"/></g><g fill=\"#ec656c\"><circle cx=\"115\" cy=\"126\" r=\"11\"/><circle cx=\"184\" cy=\"76\" r=\"12\"/><circle cx=\"235\" cy=\"131\" r=\"11\"/><circle cx=\"166\" cy=\"144\" r=\"10\"/></g><circle cx=\"44\" cy=\"50\" r=\"23\" fill=\"#ffce64\"/><path d=\"M277 83h68q-4-16-24-16-13-18-29-4-12 1-15 20\" fill=\"#fff\"/><ellipse cx=\"57\" cy=\"245\" rx=\"20\" ry=\"9\" fill=\"#68bd7c\"/><ellipse cx=\"293\" cy=\"251\" rx=\"30\" ry=\"8\" fill=\"#68bd7c\"/>")],
+ ["Каченя",cover("#ccecff","#8ad5df","<path d=\"M105 166q-31-7-49-37-15 50 30 73 24 33 105 26 73-11 73-68-1-49-46-58-49-12-75 32-13 22-38 32\" fill=\"#ffd454\"/><circle cx=\"222\" cy=\"126\" r=\"54\" fill=\"#ffdb63\"/><path d=\"M265 132q30-11 49 5-21 25-51 14Z\" fill=\"#e9814f\"/><circle cx=\"236\" cy=\"112\" r=\"9\" fill=\"#4e3a4d\"/><path d=\"M129 178q21-32 65-17-2 43-49 44\" fill=\"#ffbc47\"/><circle cx=\"57\" cy=\"55\" r=\"24\" fill=\"#ffe68b\"/><path d=\"M274 68h68q-11-25-36-18-23-5-32 18m-260 195q23-15 47 0 23-15 46 0m151 8q23-15 47 0 23-15 46 0\" fill=\"none\" stroke=\"#edffff\" stroke-width=\"6\"/>")],
+ ["Паровоз",cover("#d5edff","#9bd3a6","<path d=\"M0 244h360m0 22H0\" stroke=\"#6f6387\" stroke-width=\"6\"/><rect x=\"50\" y=\"145\" width=\"202\" height=\"73\" rx=\"20\" fill=\"#e6627a\"/><rect x=\"180\" y=\"91\" width=\"92\" height=\"116\" rx=\"7\" fill=\"#5d7dd7\"/><rect x=\"193\" y=\"102\" width=\"52\" height=\"39\" rx=\"5\" fill=\"#c4f2ff\"/><rect x=\"76\" y=\"108\" width=\"33\" height=\"65\" fill=\"#634879\"/><path d=\"M68 105h49v12H68Z\" fill=\"#634879\"/><circle cx=\"97\" cy=\"75\" r=\"19\" fill=\"#fff\"/><circle cx=\"129\" cy=\"52\" r=\"24\" fill=\"#f5fbff\"/><g fill=\"#4b4167\"><circle cx=\"100\" cy=\"220\" r=\"29\"/><circle cx=\"225\" cy=\"222\" r=\"32\"/></g><g fill=\"#ffcd65\"><circle cx=\"100\" cy=\"220\" r=\"13\"/><circle cx=\"225\" cy=\"222\" r=\"14\"/></g><circle cx=\"305\" cy=\"62\" r=\"20\" fill=\"#ffd46e\"/><circle cx=\"45\" cy=\"260\" r=\"12\" fill=\"#cbe7ad\"/>")],
+ ["Сніговик",cover("#dbe9ff","#c6def6","<circle cx=\"181\" cy=\"185\" r=\"71\" fill=\"#fff\"/><circle cx=\"180\" cy=\"95\" r=\"47\" fill=\"#fff\"/><path d=\"M139 70h80V52h-17V23h-49v29h-14Z\" fill=\"#6855a5\"/><path d=\"M142 128h82v17h-21v38h-16v-38h-45Z\" fill=\"#e36279\"/><circle cx=\"163\" cy=\"90\" r=\"5\" fill=\"#463756\"/><circle cx=\"195\" cy=\"90\" r=\"5\" fill=\"#463756\"/><path d=\"m178 97 36 11-36 5Z\" fill=\"#f59a43\"/><circle cx=\"184\" cy=\"173\" r=\"6\" fill=\"#5f5796\"/><circle cx=\"184\" cy=\"203\" r=\"6\" fill=\"#5f5796\"/><path d=\"m121 169-52-34m166 33 58-38\" stroke=\"#99684f\" stroke-width=\"7\" stroke-linecap=\"round\"/><g fill=\"#fff\"><circle cx=\"46\" cy=\"67\" r=\"10\"/><circle cx=\"294\" cy=\"63\" r=\"13\"/><circle cx=\"316\" cy=\"213\" r=\"10\"/><circle cx=\"42\" cy=\"248\" r=\"8\"/></g>")]
+];
+const configs=[[2,2],[2,3],[3,3]], $=s=>document.querySelector(s), board=$('#board'),tray=$('#tray'),status=$('#status'),preview=$('#preview'), back=$('#put-back'), perLevel=6;
+let stage=0,selected=null,placed=0,last='',timer,sound=true,audio;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function say(text,win=false){status.textContent=text;status.classList.toggle('win',win)}
+function tally(n){$('#count').textContent=placed+' / '+n;$('#count').setAttribute('aria-label','Правильно встановлено '+placed+' із '+n)}
+function paint(el,i,rows,cols,url){el.classList.add('tile');el.style.backgroundImage='url("'+url+'")';el.style.setProperty('--x',((i%cols)/(cols-1)*100)+'%');el.style.setProperty('--y',(Math.floor(i/cols)/(rows-1)*100)+'%')}
+let master;
+const sceneSounds={
+ 'Будиночок':[['note',.02,.28,523,0,'sine'],['air',.08,.76,800,1],['note',.28,.30,659],['note',.52,.39,784]],
+ 'Кораблик':[['air',.05,.42,640,-1],['note',.16,.34,247,222,'triangle'],['note',.20,.29,370,345],['air',.63,.47,620,-1]],
+ 'Ракета':[['air',.035,.86,520,1],['note',.05,.81,135,440,'triangle'],['note',.80,.28,740,960]],
+ 'Рибка':[['note',.05,.13,480,670],['note',.21,.14,650,880],['note',.39,.20,810,1130],['note',.64,.16,540,780]],
+ 'Яблуко':[['note',.04,.12,392,449,'triangle'],['note',.16,.13,510,600,'triangle'],['note',.37,.22,659],['note',.57,.23,784]],
+ 'Квітка':[['note',.04,.34,523],['note',.22,.36,659],['note',.4,.39,784],['note',.62,.4,1047]],
+ 'Котик':[['note',.08,.37,430,640,'triangle'],['note',.40,.34,640,330,'triangle'],['air',.26,.34,650,-1]],
+ 'Вантажівка':[['note',.08,.17,220,205,'triangle'],['note',.3,.18,248,222,'triangle'],['air',.36,.48,380,-1],['note',.53,.33,100,165,'triangle']],
+ 'Зайчик':[['note',.08,.15,230,470,'triangle'],['note',.31,.18,255,500,'triangle'],['note',.64,.23,330,660]],
+ 'Веселка':[['note',.05,.35,523],['note',.17,.32,587],['note',.29,.32,659],['note',.41,.32,784],['note',.53,.36,880],['note',.67,.45,1047]],
+ 'Метелик':[['note',.07,.23,988,1109],['note',.20,.26,784],['note',.40,.23,988,1109],['note',.58,.39,1319]],
+ 'Жабка':[['note',.06,.20,183,121,'triangle'],['air',.07,.18,500,-1],['note',.44,.23,197,128,'triangle'],['air',.46,.16,480,-1]],
+ 'Повітряна кулька':[['air',.04,.67,1110,1],['note',.10,.45,392,587],['note',.47,.43,587,784],['note',.74,.33,988]],
+ 'Ведмедик':[['note',.06,.25,262,294,'triangle'],['note',.30,.24,330,'triangle'],['note',.53,.35,392],['note',.64,.27,523]],
+ 'Дерево':[['air',.03,.62,1200,-1],['note',.14,.20,659],['note',.42,.27,587],['note',.64,.35,523]],
+ 'Каченя':[['note',.05,.20,470,300,'triangle'],['air',.06,.20,850,-1],['note',.34,.19,510,310,'triangle'],['air',.36,.18,1000,-1],['note',.61,.20,450,330,'triangle']],
+ 'Паровоз':[['air',.025,.18,500,-1],['air',.25,.17,660,-1],['air',.48,.20,520,-1],['note',.66,.35,565,644,'triangle'],['note',.66,.35,844,965]],
+ 'Сніговик':[['note',.04,.24,880],['note',.04,.25,1320],['note',.25,.25,784],['note',.45,.25,659],['note',.63,.38,880],['note',.64,.36,1320]]
+};
+function playSound(cue,scale=1){
+ if(!sound||!cue)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  if(!audio){audio=new AC();master=audio.createGain();master.gain.value=.75;master.connect(audio.destination);}
+  if(audio.state==='suspended'||audio.state==='interrupted')audio.resume().catch(()=>{});
+  const now=audio.currentTime+.012;
+  for(const [kind,offset,len,f0,f1,wave] of cue){
+   const t=now+offset,g=audio.createGain();
+   g.gain.setValueAtTime(.0001,t);
+   g.gain.exponentialRampToValueAtTime((kind==='air' ? .084 : .055)*scale,t+(kind==='air' ? .063 : .021));
+   g.gain.exponentialRampToValueAtTime(.0001,t+len);
+   g.connect(master);
+   let src,filter;
+   if(kind==='air'){
+    const count=Math.ceil(audio.sampleRate*len),buf=audio.createBuffer(1,count,audio.sampleRate),data=buf.getChannelData(0);
+    for(let i=0;i<count;i++)data[i]=Math.random()*2-1;
+    src=audio.createBufferSource();src.buffer=buf;
+    filter=audio.createBiquadFilter();
+    filter.type='bandpass';
+    filter.Q.value=.72;
+    filter.frequency.setValueAtTime(f0,t);
+    filter.frequency.exponentialRampToValueAtTime(f0*(f1>0?3:.50),t+len);
+    src.connect(filter);filter.connect(g);
+   } else {
+    src=audio.createOscillator();src.type=typeof wave==='string'?wave:typeof f1==='string'?f1:'sine';
+    src.frequency.setValueAtTime(f0,t);
+    if(typeof f1==='number'&&f1>0)src.frequency.exponentialRampToValueAtTime(f1,t+len);
+    src.connect(g);
+   }
+   src.onended=()=>{src.disconnect();filter?.disconnect();g.disconnect()};
+   src.start(t);src.stop(t+len+.01);
+  }
+ }catch{}
+}
+function smallChime(){playSound([['note',0,.14,620]],.66)}
+function animatedPicture(name,art,reduced=false){
+ if(reduced)return art;
+ const translate=(values,dur='2.65s')=>'<animateTransform attributeName="transform" type="translate" values="'+values+'" dur="'+dur+'" repeatCount="1" fill="freeze"/>';
+ const rotate=(values,dur='2.65s')=>'<animateTransform attributeName="transform" type="rotate" values="'+values+'" dur="'+dur+'" repeatCount="1" fill="freeze"/>';
+ function layer(from,to,animation,extra=''){
+  const i=art.indexOf(from), j=art.indexOf(to,i+from.length);
+  if(i<0||j<0)return art;
+  return art.slice(0,i)+'<g>'+art.slice(i,j)+extra+animation+'</g>'+art.slice(j);
+ }
+ function smoke(x,y,color){
+  return [0,1,2].map(i=>'<circle cx="'+x+'" cy="'+y+'" r="'+(5+i)+'" fill="'+color+'" opacity="0"><animate attributeName="opacity" values="0;.8;.52;0" dur="1.65s" begin="'+(.15+i*.36)+'s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 0; 6 -12; 23 -35" dur="1.65s" begin="'+(.15+i*.36)+'s" fill="freeze"/><animate attributeName="r" values="4;9;13" dur="1.65s" begin="'+(.15+i*.36)+'s" fill="freeze"/></circle>').join('');
+ }
+ function blink(part,r){
+  return art.replace(part,part.slice(0,-2)+'><animate attributeName="ry" values="'+r+';'+r+';1;'+r+';'+r+';1;'+r+';'+r+'" keyTimes="0;.23;.28;.34;.63;.68;.74;1" dur="2.65s" fill="freeze"/></ellipse>');
+ }
+ switch(name){
+  case 'Будиночок':
+   return art.replace('<rect x="87"',smoke(232,66,'#fffaf1')+'<rect x="87"');
+  case 'Кораблик':
+   return layer('<path d="M180 38','<path d="M1 272',rotate('0 180 215; -4 180 215; 4 180 215; -3 180 215; 0 180 215'));
+  case 'Ракета':
+   return layer('<path d="M138 137','<ellipse cx="65" cy="256"',translate('0 0; 2 -10; -1 -17; 0 -30'),'<ellipse cx="178" cy="244" rx="10" ry="26" fill="#ffd256" opacity=".54"><animate attributeName="ry" values="18;26;14;24;18;27;15" dur=".65s" repeatCount="4" fill="freeze"/></ellipse>');
+  case 'Рибка':
+   return layer('<path d="M232 147','<path d="M31 278',translate('0 0; -28 -11; 14 -5; 28 6; 0 0'));
+  case 'Яблуко':
+   return layer('<path d="M181 111','<circle cx="48" cy="72"',rotate('0 180 219; -8 180 219; 8 180 219; -4 180 219; 0 180 219'));
+  case 'Квітка':
+   return layer('<g fill="#f781b4">','<circle cx="53" cy="73"',rotate('0 181 135; 10 181 135; -10 181 135; 5 181 135; 0 181 135'));
+  case 'Котик':
+   art=blink('<ellipse cx="142" cy="149" rx="8" ry="11" fill="#362e4e"/>',11);
+   return blink('<ellipse cx="221" cy="149" rx="8" ry="11" fill="#362e4e"/>',11);
+  case 'Вантажівка':
+   return layer('<rect x="47" y="120"','</svg>',translate('0 0; 11 0; 28 0; 38 0'));
+  case 'Зайчик':
+   return layer('<ellipse cx="139" cy="97"','<ellipse cx="180" cy="180"',rotate('0 178 150; 7 178 150; -8 178 150; 6 178 150; 0 178 150'));
+  case 'Веселка':
+   return art.replace('</svg>',[0,1,2].map(i=>'<circle r="'+(5-i)+'" fill="#fffdf2" opacity="0"><animateMotion path="M55 200 Q180 -36 305 200" begin="'+i*.22+'s" dur="1.95s" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" begin="'+i*.22+'s" dur="1.95s" fill="freeze"/></circle>').join('')+'</svg>');
+  case 'Метелик':
+   return layer('<path d="M178 148','<circle cx="327" cy="47"',translate('0 0; -15 -20; 2 -37; 18 -23; 8 -9; 0 0'));
+  case 'Жабка':
+   return layer('<path d="M78 185','<circle cx="48" cy="64"',translate('0 0; 11 -37; 23 0; 38 -32; 43 0'));
+  case 'Повітряна кулька':
+   return layer('<path d="M183 185','<path d="M15 108',translate('0 0; -15 -15; 10 -24; 22 -30; 10 -24'));
+  case 'Ведмедик':
+   return layer('<circle cx="102" cy="103"','<circle cx="45" cy="55"',rotate('0 180 205; -9 180 205; 8 180 205; -5 180 205; 0 180 205'));
+  case 'Дерево':
+   return layer('<g fill="#60b772">','<circle cx="44" cy="50"',rotate('0 182 156; -6 182 156; 7 182 156; -5 182 156; 0 182 156'));
+  case 'Каченя':
+   return layer('<path d="M105 166','<circle cx="57" cy="55"',rotate('0 179 196; -8 179 196; 6 179 196; -5 179 196; 0 179 196'));
+  case 'Паровоз':
+   return layer('<rect x="50" y="145"','<circle cx="305" cy="62"',translate('0 0; 7 0; 17 0; 30 0'),smoke(96,97,'#fff'));
+  case 'Сніговик':
+   return art.replace('<path d="m121 169-52-34m166 33 58-38" stroke="#99684f" stroke-width="7" stroke-linecap="round"/>',
+    '<g><path d="M121 169 69 135" stroke="#99684f" stroke-width="7" stroke-linecap="round"/>'+rotate('0 121 169; 27 121 169; -17 121 169; 25 121 169; 0 121 169')+'</g>'+
+    '<g><path d="M235 168 293 130" stroke="#99684f" stroke-width="7" stroke-linecap="round"/>'+rotate('0 235 168; -32 235 168; 16 235 168; -30 235 168; 0 235 168')+'</g>');
+  default:return art;
+ }
+}
+function start(){
+ clearTimeout(timer);back.onclick=null;selected=null;placed=0;board.classList.remove('complete');
+ const level=Math.floor(stage/perLevel), [rows,cols]=configs[level], n=rows*cols, [name,art]=scenes[stage], url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art);
+ preview.src=url;preview.alt='Зразок: '+name;$('#picture').textContent=name;
+ $('#level').textContent='Рівень '+(level+1)+' · '+rows+' × '+cols;
+ $('#progress').textContent='Пазл '+(stage%perLevel+1)+' із '+perLevel;
+ board.setAttribute('aria-label','Місця для деталей');
+ for(const el of [board,tray]){el.style.setProperty('--rows',rows);el.style.setProperty('--cols',cols);el.replaceChildren()}
+ const ids=shuffle(Array.from({length:n},(_,i)=>i));
+ if(ids.every((v,i)=>v===i)||last===ids.join(','))ids.push(ids.shift());last=ids.join(',');
+ const slots=[], pieces=[], location=Array(n).fill(-1), occupants=Array(n).fill(null);
+ function render(){
+  let correct=0;
+  slots.forEach((slot,i)=>{
+   const id=occupants[i], fit=id===i;
+   slot.className='slot';
+   slot.style.backgroundImage='';
+   if(id!==null){
+    paint(slot,id,rows,cols,url);
+    slot.classList.add(fit?'placed':'wrong');
+   }
+   if(fit)correct++;
+   slot.disabled=fit;
+   slot.setAttribute('aria-pressed',String(id!==null&&selected===id));
+   slot.setAttribute('aria-label','Ряд '+(Math.floor(i/cols)+1)+', місце '+(i%cols+1)+(id===null?', порожнє':fit?', деталь на місці':', деталь можна переставити'));
+  });
+  pieces.forEach(({b,id})=>{
+   const onBoard=location[id]!==-1;
+   b.classList.toggle('used',onBoard);
+   b.disabled=onBoard;
+   b.setAttribute('aria-hidden',String(onBoard));
+   b.setAttribute('aria-pressed',String(selected===id&&!onBoard));
+  });
+  placed=correct;tally(n);
+  back.disabled=selected===null||location[selected]===-1;
+ }
+ function choose(id){
+  selected=selected===id?null:id;render();
+  if(selected===null)say('Обери деталь.');
+  else if(location[selected]!==-1)say('Обери нове місце або натисни «Повернути деталь».');
+  else say('Тепер торкнись місця для деталі.');
+ }
+ function finish(){
+  board.classList.add('complete');playSound(sceneSounds[name]);
+  const reduced=typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const living=document.createElement('div');
+  living.className='living';living.innerHTML=animatedPicture(name,art,reduced);living.setAttribute('aria-hidden','true');board.append(living);
+  board.setAttribute('aria-label','Складена картинка: '+name);
+  if(stage+1>=scenes.length){say('Молодець! Усі '+scenes.length+' пазлів складено!',true);$('#reset').focus({preventScroll:true})}
+  else{
+   say((stage+1)%perLevel===0?'Молодець! Далі складніший рівень.':'Молодець! Зараз буде нова картинка.',true);
+   timer=setTimeout(()=>{stage++;start();},reduced?1750:3000);
+  }
+ }
+ for(let i=0;i<n;i++){
+  const slot=document.createElement('button');slot.type='button';
+  slot.addEventListener('click',()=>{
+   if(slot.disabled)return;
+   const there=occupants[i];
+   if(selected===null){
+    if(there===null)say('Спочатку обери деталь.');else choose(there);
+    return;
+   }
+   if(there===selected){choose(there);return;}
+   const id=selected, from=location[id], before=placed;
+   if(from!==-1)occupants[from]=there;
+   if(there!==null)location[there]=from;
+   occupants[i]=id;location[id]=i;selected=null;render();
+   if(placed===n){finish();return;}
+   if(placed>before)smallChime();
+   if(id===i){
+    say('На місці! Обери наступну деталь.');
+    (tray.querySelector('button:not(:disabled)')||board.querySelector('.wrong'))?.focus({preventScroll:true});
+   }else{say('Ще не на місці. Торкнись цієї деталі, щоб її переставити.');}
+  });
+  slots.push(slot);board.append(slot);
+ }
+ ids.forEach((id,index)=>{
+  const b=document.createElement('button');b.type='button';b.className='piece';b.setAttribute('aria-label','Деталь '+(index+1));paint(b,id,rows,cols,url);
+  b.addEventListener('click',()=>{if(!b.disabled)choose(id)});
+  pieces.push({b,id});tray.append(b);
+ });
+ back.onclick=()=>{
+  if(selected===null||location[selected]===-1)return;
+  const id=selected;occupants[location[id]]=null;location[id]=-1;selected=null;render();
+  say('Деталь повернулася до решти деталей.');
+  pieces.find(p=>p.id===id)?.b.focus({preventScroll:true});
+ };
+ render();say('Обери деталь.');
+}
+$('#reset').addEventListener('click',()=>{stage=0;start()});
+$('#sound').addEventListener('click',e=>{sound=!sound;e.currentTarget.textContent=sound?'🔊':'🔇';e.currentTarget.setAttribute('aria-pressed',String(sound));if(master)master.gain.value=sound ? .75 : 0;if(sound)smallChime()});
+$('#wide').addEventListener('click',async()=>{const a=$('#app'),on=!a.classList.contains('wide');wide(on);try{if(on&&!document.fullscreenElement)await a.requestFullscreen?.();if(!on&&document.fullscreenElement)await document.exitFullscreen?.()}catch{}});
+function wide(on){$('#app').classList.toggle('wide',on);$('#wide').setAttribute('aria-pressed',String(on));$('#wide').textContent=on?'Звичайний вигляд':'На дошку'}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)wide(false)});
+start();
+</script></body></html>

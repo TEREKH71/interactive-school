@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Дитяча гра на пам’ять із фігурами й цифрами"><title>Знайди пару</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#23234a;background:#f1edff}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 95% 0,#ffd9e7,transparent 60%),radial-gradient(ellipse at 0% 95%,#c7f4ed,transparent 60%),#f1edff}main{width:min(100%,790px);margin:auto;padding:clamp(16px,4vw,36px)}header{display:flex;align-items:center;gap:16px;justify-content:space-between}h1{margin:0;font-size:clamp(32px,7vw,58px);letter-spacing:-.05em;line-height:1.02}.hint{margin:9px 0 16px;font-size:clamp(16px,3vw,20px)}button{font:inherit;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #242040;outline-offset:4px}.top,.bottom{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.controls{display:flex;gap:5px;padding:5px;background:white;border-radius:18px;box-shadow:0 2px 10px #44268214}.pick,.small{border:0;background:white;font-weight:750;border-radius:13px;padding:10px 12px;min-height:44px;color:inherit}.pick[aria-pressed=true],.primary{background:#5c36ce;color:white}.small{box-shadow:0 2px 10px #44268214}.board{margin:16px auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.5vw,16px);max-width:530px}.board.six{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}.card{width:100%;height:clamp(95px,21vh,180px);border:0;border-radius:clamp(17px,4vw,28px);padding:0;display:grid;place-items:center;background:linear-gradient(145deg,#7856e8,#4e2abc);box-shadow:0 6px 0 #3f219a,0 9px 16px #3c208c30;color:white;font-weight:900;font-size:clamp(38px,8vw,68px);position:relative}.card.back::before{content:'';position:absolute;inset:9px;border:2px dashed #ffffff56;border-radius:inherit;pointer-events:none}.card.face{background:#fff;box-shadow:0 5px 0 #d9caef,0 8px 16px #3c208c22;animation:flip .22s ease-out}.card.gone{visibility:hidden}.card svg{width:59%;height:64%}.badge{font-size:clamp(14px,3vw,17px);font-weight:800;padding:8px 12px;border-radius:999px;background:#fff}.message{font-weight:800;min-height:1.5em;margin:10px 0;font-size:clamp(16px,3.3vw,23px)}.message.win{color:#22634b}.wide{width:min(100%,1050px)}.wide .board{max-width:850px}.wide .card{height:clamp(100px,28vh,240px)}@keyframes flip{from{transform:rotateY(75deg)}to{transform:rotateY(0)}}@media(max-width:450px){main{padding:18px 12px}.top{gap:7px}.pick,.small{padding:9px 10px}.card{height:clamp(94px,18vh,136px)}.badge{padding:7px 9px}}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+.controls{flex-wrap:wrap}.stats{display:flex;gap:7px;flex-wrap:wrap}.board.nine{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}.board.twelve{grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px}.board.nine .card,.board.twelve .card{height:clamp(67px,16dvh,132px)}.wide .board.nine .card,.wide .board.twelve .card{height:clamp(75px,20dvh,165px)}@media(max-width:380px){[aria-label="Кількість карток"] .pick{padding:8px 7px}}.to-menu{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;margin:0 0 12px;background:#fff;color:#33236b;border-radius:12px;font-weight:750;text-decoration:none;box-shadow:0 2px 9px #3221581a}.to-menu:focus-visible{outline:3px solid #33236b;outline-offset:3px}</style></head><body><main id="app"><nav aria-label="Навігація"><a class="to-menu" href="../">До меню ігор</a></nav>
+<header><div><h1>Знайди пару</h1><p class="hint">Відкрий однакові картки.</p></div><button id="sound" class="small" type="button" aria-label="Звук" aria-pressed="true">🔊</button></header>
+<div class="top"><div class="controls" role="group" aria-label="Що на картках"><button class="pick" data-set="shapes">Фігури</button><button class="pick" data-set="digits">Цифри</button></div><div class="controls" role="group" aria-label="Кількість карток"><button class="pick" data-n="4">4 картки</button><button class="pick" data-n="6">6 карток</button><button class="pick" data-n="9">9 карток</button><button class="pick" data-n="12">12 карток</button></div></div>
+<div id="board" class="board" role="group" aria-label="Ігрове поле"></div>
+<p id="message" class="message" role="status" aria-atomic="true"></p>
+<div class="bottom"><div class="stats"><span id="round" class="badge"></span><span id="score" class="badge"></span><span id="steps" class="badge" aria-label="Кількість кроків"></span></div><div><button type="button" id="wide" class="small" aria-pressed="false">На дошку</button> <button type="button" id="restart" class="small">Заново</button></div></div>
+</main><script>
+'use strict';
+const shapes=[
+{id:'triangle',name:'Трикутник',color:'#e34761',svg:'<polygon points="50,10 93,86 7,86" />'},
+{id:'ring',name:'Кільце',color:'#07877a',svg:'<circle cx="50" cy="50" r="33" fill="none" stroke="currentColor" stroke-width="16"/>'},
+{id:'hexagon',name:'Шестикутник',color:'#d06e10',svg:'<polygon points="28,12 72,12 94,50 72,88 28,88 6,50"/>'},
+{id:'rectangle',name:'Прямокутник',color:'#3765ce',svg:'<rect x="7" y="22" width="86" height="56" rx="8"/>'},
+{id:'star',name:'Зірка',color:'#8d38b2',svg:'<polygon points="50,6 63,36 96,39 71,60 79,92 50,74 21,92 29,60 4,39 37,36"/>'},
+{id:'diamond',name:'Ромб',color:'#ae4d20',svg:'<polygon points="50,7 92,50 50,93 8,50"/>'}
+];
+const digitColors=['#3765ce','#c53a67','#0b7c6b','#6b42ca','#b25916'];
+const sets={shapes,digits:Array.from({length:10},(_,i)=>({id:'digit-'+i,name:String(i),digit:String(i),color:digitColors[i%5]}))};
+const $=s=>document.querySelector(s), board=$('#board'), msg=$('#message'), score=$('#score');
+const roundsPerLevel=6, stepLabel=$('#steps'), roundLabel=$('#round');
+let set='shapes', count=4, round=1, opened=[], locked=false, pairs=0, steps=0, timer, sound=true, audio, master, last={};
+function groupSize(){return count===9?3:2}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pickup=[[440,0,.12,.055]];
+const matchCue=[[523.25,0,.12,.063],[783.99,.095,.17,.057]];
+const fanfare=[[523.25,0,.13,.075],[659.25,.115,.13,.073],[783.99,.23,.15,.068],[1046.5,.365,.29,.063],[659.25,.365,.25,.038],[523.25,.365,.25,.034]];
+const levelCue=[[392,0,.13,.055],[493.88,.11,.13,.057],[587.33,.22,.15,.055],[783.99,.34,.23,.052],[493.88,.34,.20,.033]];
+function playCue(notes){
+ if(!sound)return;
+ try{
+  if(!audio){
+   const Context=window.AudioContext||window.webkitAudioContext;
+   if(!Context)return;
+   audio=new Context();
+   master=audio.createGain();
+   master.gain.value=.82;
+   master.connect(audio.destination);
+  }
+  if(audio.state==='suspended'||audio.state==='interrupted')audio.resume().catch(()=>{});
+  const start=audio.currentTime+.012;
+  for(const [frequency,offset,duration,volume] of notes){
+   const t=start+offset, env=audio.createGain(), main=audio.createOscillator();
+   main.type='sine';main.frequency.setValueAtTime(frequency,t);
+   env.gain.setValueAtTime(.0001,t);
+   env.gain.exponentialRampToValueAtTime(volume,t+.014);
+   env.gain.exponentialRampToValueAtTime(.0001,t+duration);
+   main.connect(env);env.connect(master);main.start(t);main.stop(t+duration+.015);
+   main.onended=()=>{main.disconnect();env.disconnect()};
+  }
+ }catch{}
+}
+function say(text,win=false){msg.textContent=text;msg.classList.toggle('win',win)}
+function close(b){b.className='card back';b.setAttribute('aria-label','Картка '+b.dataset.position+', закрита');b.innerHTML='<span aria-hidden="true">?</span>'}
+function show(b,item){b.className='card face';b.setAttribute('aria-label','Картка '+b.dataset.position+': '+item.name);b.innerHTML=item.svg?'<svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor" style="color:'+item.color+'">'+item.svg+'</svg>':'<span aria-hidden="true" style="color:'+item.color+'">'+item.digit+'</span>'}
+function tally(){roundLabel.textContent='Раунд: '+round+' / '+roundsPerLevel;score.textContent=(count===9?'Трійки: ':'Пари: ')+pairs+' / '+count/groupSize();stepLabel.textContent='Кроки: '+steps}
+function start(focus=false){
+ clearTimeout(timer);opened=[];locked=false;pairs=0;steps=0;board.replaceChildren();
+ for(const [n,c] of [[6,'six'],[9,'nine'],[12,'twelve']])board.classList.toggle(c,count===n);
+ document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===set)));
+ document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.n)===count)));
+ let pool=set==='digits'&&count===4?sets.digits.slice(1,6):sets[set], picks=shuffle(pool).slice(0,count/groupSize()), cards=shuffle(picks.flatMap(item=>Array(groupSize()).fill(item)));
+ const key=set+count, seq=a=>a.map(x=>x.id).join(',');
+ if(seq(cards)===last[key]){const j=cards.findIndex(x=>x.id!==cards[0].id);[cards[0],cards[j]]=[cards[j],cards[0]]}
+ last[key]=seq(cards);
+ cards.forEach((item,index)=>{const b=document.createElement('button');b.type='button';b.dataset.position=String(index+1);close(b);b.addEventListener('click',()=>flip(b,item));board.append(b)});
+ tally();say(({4:'Знайди дві пари.',6:'Знайди три пари.',9:'Знайди три трійки однакових карток.',12:'Знайди шість пар.'})[count]);if(focus)board.querySelector('button')?.focus();
+}
+function flip(b,item){
+ if(locked||!b.classList.contains('back'))return;
+ steps++;tally();show(b,item);opened.push({b,item});
+ if(opened.length<groupSize()){
+  playCue(pickup);say(opened.length===2?'Відкрий третю картку.':'Відкрий ще одну картку.');return;
+ }
+ const group=opened;opened=[];locked=true;
+ if(group.every(x=>x.item.id===item.id)){
+  pairs++;tally();
+  const win=pairs===count/groupSize();
+  const finalRound=round===roundsPerLevel;
+  say(win?(finalRound?'Молодець! Усі 6 раундів пройдено. Кроки: '+steps+'. Обери рівень або натисни «Заново».':'Молодець! Кроки: '+steps+' · Далі раунд '+(round+1)+'.'):(count===9?'Є трійка!':'Є пара!'),win);
+  playCue(win?fanfare:matchCue);
+  timer=setTimeout(()=>{
+   const hadFocus=group.some(x=>document.activeElement===x.b);
+   for(const {b:c} of group){c.className='card gone';c.disabled=true;c.setAttribute('aria-hidden','true')}
+   locked=false;
+   if(win&&!finalRound)timer=setTimeout(()=>{round++;start(hadFocus)},1500);
+   else if(hadFocus)(board.querySelector('.back')||$('#restart')).focus();
+  },430);
+ }else{
+  playCue(pickup);say(count===9?'Не трійка. Спробуй іще.':'Не пара. Спробуй іще.');
+  timer=setTimeout(()=>{for(const {b:c} of group)close(c);locked=false},850);
+ }
+}
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{if(set!==b.dataset.set){set=b.dataset.set;round=1;start()}}));
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.n);if(count!==n){count=n;round=1;start();playCue(levelCue)}}));
+$('#restart').addEventListener('click',()=>{round=1;start();playCue(levelCue)});
+$('#sound').addEventListener('click',e=>{sound=!sound;e.currentTarget.textContent=sound?'🔊':'🔇';e.currentTarget.setAttribute('aria-pressed',String(sound));if(master)master.gain.value=sound ? .82 : 0;if(sound)playCue(pickup)});
+$('#wide').addEventListener('click',async()=>{const app=$('#app');const on=!app.classList.contains('wide');app.classList.toggle('wide',on);$('#wide').setAttribute('aria-pressed',String(on));$('#wide').textContent=on?'Звичайний вигляд':'На дошку';try{if(on&&!document.fullscreenElement) await app.requestFullscreen?.();if(!on&&document.fullscreenElement)await document.exitFullscreen?.()}catch{}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#app').classList.contains('wide')){$('#app').classList.remove('wide');$('#wide').setAttribute('aria-pressed','false');$('#wide').textContent='На дошку'}});
+start();
+</script></body></html>

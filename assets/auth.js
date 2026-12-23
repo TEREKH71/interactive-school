@@ -21,6 +21,23 @@
       account = r.account; app.setActiveAccount(account);
       return this.current();
     },
+    async profile() {
+      init(); if (!account) throw new Error('Спочатку увійдіть');
+      const selected=account;
+      const request={account:selected,scopes:['User.Read']};
+      let token;
+      try { token=await app.acquireTokenSilent(request); }
+      catch(e) { if (!(e instanceof msal.InteractionRequiredAuthError)) throw e; token=await app.acquireTokenPopup(request); }
+      const response=await fetch('https://graph.microsoft.com/v1.0/me?$select=id,displayName,department',{headers:{Authorization:'Bearer '+token.accessToken}});
+      if(!response.ok) throw new Error('Microsoft Graph: HTTP '+response.status);
+      const p=await response.json();
+      if(account?.localAccountId!==selected.localAccountId || p.id!==selected.localAccountId) throw new Error('Обліковий запис змінився');
+      const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',year:'numeric',month:'numeric'}).formatToParts(new Date());
+      const year=Number(parts.find(x=>x.type==='year').value)-(Number(parts.find(x=>x.type==='month').value)<9?1:0);
+      const dept=String(p.department||'').trim();
+      const grade=/^\d{4}$/.test(dept)?year-Number(dept)+1:0;
+      return {id:p.id,name:p.displayName,department:dept,grade:grade>=1&&grade<=11?String(grade):''};
+    },
     async token() {
       init(); if (!account) throw new Error('Спочатку увійдіть');
       try { return (await app.acquireTokenSilent({account,scopes})).accessToken; }

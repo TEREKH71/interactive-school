@@ -8,7 +8,7 @@
 <body><header><a href="../">← Фізика на порталі «Пальміра»</a><p class="kicker">11 клас · геометрична оптика · 25–35 хв</p><h1>Заломлення світла в лінзах</h1><p>Чому одна лінза збирає паралельні промені, а друга їх розводить? Коли зображення можна побачити на екрані?</p></header>
 <main>
 <div class="topbar row"><div><strong>Віртуальна лабораторна робота</strong><br><span class="hint">Для панелі, телефона й самостійної роботи</span></div><div class="row screen"><button id="qrOpen" type="button">QR-код</button><button id="print" type="button">Друк / PDF</button></div></div>
-<section id="sim"><div class="row" style="justify-content:space-between"><h2>1. Симулятор променів</h2><div class="row screen"><button id="saveTop" type="button">Записати дослід</button><button id="fullscreen" type="button">На весь екран</button></div></div>
+<section id="sim"><div class="row" style="justify-content:space-between"><h2>1. Симулятор променів</h2><div class="row screen"><button id="saveTop" type="button">Записати дослід</button><button id="soundToggle" aria-pressed="true" type="button">Звук: увімкнено</button><button id="fullscreen" type="button">На весь екран</button></div></div>
 <div class="row screen" role="group" aria-label="Тип лінзи"><button id="conv" aria-pressed="true" type="button">Збиральна</button><button id="divg" aria-pressed="false" type="button">Розсіювальна</button></div>
 <div class="row controls" role="group" aria-label="Режим досліду"><button id="objectMode" type="button" aria-pressed="true">Предмет і зображення</button><button id="beamMode" type="button" aria-pressed="false">Паралельний пучок</button></div>
 <div class="grid controls"><label for="focal">Модуль фокусної відстані |F|: <output id="fValue"></output><input type="range" id="focal" min="10" max="25" step="1" value="20"></label><label for="dist" id="distWrap">Відстань до предмета d: <output id="dValue"></output><input type="range" id="dist" min="5" max="80" step="1" value="55"></label></div>
@@ -129,6 +129,60 @@ function render(){
 for(const id of ['conv','divg'])$(id).onclick=()=>{kind=id;render();};
 $('objectMode').onclick=()=>{mode='object';render();};$('beamMode').onclick=()=>{mode='beam';render();};
 f0.oninput=d0.oninput=render;
+// Short glass-shatter Foley, generated locally; no audio downloads.
+let soundOn=true, glassCtx, crackle, lastGlass=-Infinity;
+const soundToggle=$('soundToggle');
+function readyGlass(){
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!soundOn||!Audio)return;
+ try{
+  glassCtx ||= new Audio();
+  if(glassCtx.state==='suspended')glassCtx.resume().catch(()=>{});
+ }catch{}
+}
+function shatterGlass(){
+ if(!soundOn)return;
+ readyGlass();
+ const c=glassCtx, now=performance.now();
+ if(!c||now-lastGlass<180)return;
+ lastGlass=now;
+ try{
+  if(!crackle){
+   crackle=c.createBuffer(1,Math.ceil(c.sampleRate*.25),c.sampleRate);
+   const samples=crackle.getChannelData(0);
+   for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+  }
+  const origin=c.currentTime+.003, master=c.createGain();
+  master.gain.value=.25;master.connect(c.destination);
+  const bursts=[[0,3700,.115,.55],[.014,5700,.06,.33],[.038,3200,.08,.24],[.064,7000,.065,.21],[.107,4900,.075,.15]];
+  for(const [at,hz,length,amp] of bursts){
+   const t=origin+at, src=c.createBufferSource(), filter=c.createBiquadFilter(), env=c.createGain();
+   src.buffer=crackle;filter.type='bandpass';filter.frequency.value=Math.min(hz,c.sampleRate*.42);filter.Q.value=.8;
+   env.gain.setValueAtTime(.001,t);
+   env.gain.linearRampToValueAtTime(amp,t+.002);
+   env.gain.exponentialRampToValueAtTime(.001,t+length);
+   src.connect(filter);filter.connect(env);env.connect(master);
+   src.start(t);src.stop(t+length);
+  }
+  // Several independent, short shard resonances over the noisy initial crack.
+  for(const [at,hz] of [[.002,2380],[.017,3190],[.029,4100],[.04,5090],[.07,2840],[.096,4340],[.123,3570]]){
+   const t=origin+at, osc=c.createOscillator(), env=c.createGain();
+   osc.type='sine';osc.frequency.value=Math.min(hz,c.sampleRate*.42);
+   env.gain.setValueAtTime(.001,t);env.gain.linearRampToValueAtTime(.038,t+.002);
+   env.gain.exponentialRampToValueAtTime(.001,t+.048);
+   osc.connect(env);env.connect(master);osc.start(t);osc.stop(t+.05);
+  }
+  setTimeout(()=>master.disconnect(),320);
+ }catch{}
+}
+soundToggle.onclick=()=>{
+ soundOn=!soundOn;
+ soundToggle.setAttribute('aria-pressed',String(soundOn));
+ soundToggle.textContent=soundOn?'Звук: увімкнено':'Звук: вимкнено';
+ if(soundOn)readyGlass();
+};
+for(const event of ['pointerdown','keydown'])f0.addEventListener(event,readyGlass,{passive:true});
+f0.addEventListener('change',shatterGlass);
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{d0.value=Math.round(+b.dataset.r*+f0.value);render();});
 function reindex(){const real=[...$('rows').querySelectorAll('tr:not(#empty)')];real.forEach((r,i)=>r.cells[0].textContent=i+1);$('empty').hidden=real.length>0;}
 $('recordBtn').onclick=()=>{

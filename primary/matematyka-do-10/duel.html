@@ -1,0 +1,131 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Математичні пригоди до 10 · Гра на двох</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}:root{color-scheme:light;--ink:#152b49;--muted:#42607b;--bg:#edf5ff;--line:#bbcee5}body{margin:0;color:var(--ink);background:var(--bg);font:700 clamp(.92rem,1.65vw,1.3rem)/1.32 system-ui,sans-serif}main{max-width:1600px;margin:auto;padding:clamp(8px,1.5vw,20px)}header,.settings,.panelHead,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.settings,.intro,.result{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(9px,1.2vw,16px);margin:10px 0}.settings label{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.intro{text-align:center;padding-block:24px}.settings p,.intro p,.result p{margin:6px 0}.intro h2{margin:3px 0}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}h1{font-size:clamp(1.45rem,3.8vw,2.7rem);line-height:1.08;margin:8px 0}h2,h3{margin:0}button,select,a{font:inherit;color:var(--ink);border:1px solid #8ba7bf;background:white;border-radius:10px;padding:7px 11px;min-height:44px;text-decoration:none;cursor:pointer;touch-action:manipulation}button:disabled,select:disabled{cursor:default}button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid #bb5000;outline-offset:2px}.primary{background:#124a84;color:white;border-color:#124a84}.subtle{color:var(--muted);font-size:.84em}.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(6px,1.3vw,18px);align-items:stretch}.lane{--tone:#175497;--panel:#dcecff;--square:#bfd8fa;background:var(--panel);border:2px solid var(--tone);border-radius:19px;padding:clamp(6px,1.6vw,18px);text-align:center;min-width:0}.lane.b{--tone:#086550;--panel:#def4ec;--square:#bce5d7}.panelHead h2{font-size:clamp(1rem,2.5vw,1.85rem);text-align:left;line-height:1.1}.score{background:var(--tone);color:white;border-radius:99px;padding:5px 10px;font-size:clamp(.85rem,1.4vw,1.1rem);white-space:nowrap}.track{width:100%;height:12px;accent-color:var(--tone)}.turn{font-size:.82em;margin:2px 0;color:#263b52}.task{min-height:2.5em;margin:5px 0;font-size:clamp(.87rem,2vw,1.4rem);display:grid;place-content:center}.equation{font-size:clamp(1.45rem,4.1vw,3.4rem);letter-spacing:.015em;line-height:1.1;margin:2px 0 8px}.visual{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:flex-start;margin:0 auto 7px;min-height:50px}.ten{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;background:var(--square);padding:5px;border-radius:11px;width:min(100%,285px)}.compare .ten{width:min(48%,240px)}.slot{aspect-ratio:1.18;min-height:0;min-width:0;border-radius:6px;border:1px solid #8ba7bf;padding:0;background:white;display:grid;place-items:center;font-size:clamp(.7rem,3vw,2rem);line-height:1}.slot.marked{background:#ffde79}.slot.add{background:#c3f0be}.slot.out{background:#ffdcd6;text-decoration:line-through;opacity:.66}.answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px auto;width:min(100%,460px)}.answers.three{grid-template-columns:repeat(3,minmax(0,1fr))}.answer{min-height:clamp(46px,6.9vw,84px);font-size:clamp(1.35rem,3.6vw,2.5rem);font-weight:850;padding:3px}.answer.bad{background:#ffe3df;border-color:#c56858}.answer.good{background:#bcf1cb;border-color:#218147}.hintLine{min-height:2.65em;margin:5px 0 0;font-size:clamp(.78rem,1.65vw,1.1rem);color:#213a53}.actions{justify-content:center}.actions button{min-height:36px;font-size:.82em;padding:4px 7px}.result{text-align:center;border:2px solid #124a84}.result h2{font-size:clamp(1.1rem,3.5vw,2.1rem)}.winner{outline:4px solid #eeaf28;outline-offset:-5px}.mobile-note{display:none}@media(max-width:580px){.mobile-note{display:block}.answers:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}.arena{gap:5px}.panelHead{justify-content:center}.panelHead h2{width:100%;text-align:center}.compare .ten{width:100%}.answer{min-height:42px}.equation{margin-top:5px}.lane{border-radius:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main>
+<header><div><a href="./">← Гра для одного</a></div><div class="row"><button id="sound" type="button" aria-pressed="false">Звук: вимкнено</button><button id="full" type="button">На весь екран</button></div></header>
+<h1>Математичні пригоди до 10 · Гра на двох</h1>
+<form class="settings" id="settings"><label>Завдання <select id="mode"><option value="count">Порахуй</option><option value="compare">Порівняй</option><option value="add">Додавання</option><option value="sub">Віднімання</option><option value="mix" selected>Збільш і зменш</option></select></label><label>Числа <select id="limit"><option value="5">До 5</option><option value="10" selected>До 10</option></select></label><button class="primary" id="start" type="submit">Почати для двох</button><button type="button" id="reset" hidden>До налаштувань</button></form>
+<div id="intro" class="intro"><h2>Одна панель, дві половини</h2><p>Перший гравець відповідає зліва, другий — справа.</p><p>Кожен має 5 завдань. Правильно з першої спроби й без підказки — 1 бал. Швидкість не впливає на результат.</p><p class="subtle mobile-note">На телефоні зручніше повернути екран горизонтально.</p></div>
+<div id="arena" class="arena" hidden></div>
+<section id="result" class="result" aria-live="polite" hidden><h2 id="headline" tabindex="-1"></h2><p id="summary"></p><button id="again" class="primary" type="button">Зіграти ще</button></section>
+</main><script>
+'use strict';
+const $=s=>document.getElementById(s), ROUNDS=5, icons=['🍎','⭐','🐟','🌼','🍓','🦋','🎈'];
+let players=[],mode='mix',limit=10,sound=false,audio,match=0;
+const shuffle=(xs,rng=Math.random)=>{const a=[...xs];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function roundsFor(mode,limit,rng=Math.random){
+ const sets=[[],[]];const sign=(a,b)=>a>b?'>':a<b?'<':'=';
+ const take=(pool,spec)=>{const shuffled=shuffle(pool,rng);return shuffled.slice(0,spec);};
+ if(mode==='count'){
+  const n=take(Array.from({length:limit+1},(_,i)=>i),5);
+  sets[0].push(...n.map(x=>({a:x,result:x})));
+  sets[1].push(...[...n.slice(2),...n.slice(0,2)].map(x=>({a:x,result:x})));
+ }else if(mode==='compare'){
+  const available=[];for(let a=0;a<=limit;a++)for(let b=0;b<=limit;b++)available.push({a,b,result:sign(a,b)});
+  const first=[],second=[];
+  for(const [s,k] of [['<',2],['=',1],['>',2]]){const halves=take(available.filter(q=>q.result===s),2*k);first.push(...halves.slice(0,k));second.push(...halves.slice(k));}
+  const order=shuffle([0,1,2,3,4],rng);
+  sets[0].push(...order.map(i=>first[i]));sets[1].push(...order.map(i=>second[4-i]));
+ }else{
+  const opPlan=mode==='add'?Array(5).fill('+'):mode==='sub'?Array(5).fill('−'):shuffle(['+','+','+','−','−'],rng);
+  const pools={'+':[], '−':[]};for(let a=0;a<=limit;a++)for(let b=1;b<=limit;b++){
+   if(a+b<=limit)pools['+'].push({a,b,op:'+',result:a+b});if(a-b>=0)pools['−'].push({a,b,op:'−',result:a-b});
+  }
+  for(const op of Object.keys(pools)){
+   const count=opPlan.filter(v=>v===op).length;if(!count)continue;
+   const available=shuffle(pools[op],rng);
+   const pairs=[];
+   for(let i=0;i<count;i++){
+    const a=available.shift();
+    const rank=b=>Math.abs(a.b-b.b)*3+Math.abs(Math.max(a.a,a.result)-Math.max(b.a,b.result))+(a.result===b.result?3:0);
+    let k=0;for(let j=1;j<available.length;j++)if(rank(available[j])<rank(available[k]))k=j;
+    pairs.push([a,available.splice(k,1)[0]]);
+   }
+   pools[op]=pairs;
+  }
+  for(const op of opPlan){const pair=pools[op].shift();sets[0].push(pair[0]);sets[1].push(pair[1]);}
+ }
+ return sets;
+}
+function optionsFor(q,mode,limit){return mode==='compare'?['<','=','>']:shuffle([q.result,...shuffle(Array.from({length:limit+1},(_,i)=>i).filter(n=>n!==q.result)).slice(0,3)]);}
+function el(tag,cl,text){const e=document.createElement(tag);if(cl)e.className=cl;if(text!=null)e.textContent=text;return e;}
+function button(text,cl,f){const b=el('button',cl,text);b.type='button';b.onclick=f;return b;}
+function tone(ok){if(!sound)return;try{
+ const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audio??=new Audio();if(audio.state==='suspended')audio.resume().catch(()=>{});
+ (ok?[523,659]:[290]).forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.082;o.frequency.value=f;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.15);});
+ }catch{}}
+function lane(deck,index){
+ const n=index+1, root=el('section','lane '+(index?'b':'a'));root.setAttribute('aria-label','Гравець '+n);
+ root.innerHTML='<div class="panelHead"><h2>Гравець '+n+'</h2><span class="score"></span></div><p class="turn"></p><progress class="track" max="5" value="0" aria-label="Виконані завдання гравця '+n+'"></progress><p class="task"></p><div class="equation"></div><div class="visual"></div><div class="actions"></div><div class="answers"></div><p class="hintLine" role="status"></p>';
+ const E={};for(const cls of ['score','turn','track','task','equation','visual','actions','answers','hintLine'])E[cls]=root.querySelector('.'+cls);
+ $('arena').append(root);return {n,deck,root,E,at:0,score:0,locked:false,done:false,timer:null};
+}
+function setView(p){
+ const q=p.deck[p.at];p.q=q;p.tries=0;p.locked=false;p.showHelp=false;p.marked=new Set();p.icon=icons[(p.at+p.n*2)%icons.length];const E=p.E;E.track.value=p.at;E.turn.textContent='Завдання '+(p.at+1)+' із '+ROUNDS;E.score.textContent=p.score+' / '+ROUNDS+' балів';
+ E.task.textContent=mode==='count'?'Скільки предметів?':mode==='compare'?'Обери знак.':mode==='mix'?(q.op==='+'?'Збільш ':'Зменш ')+q.a+' на '+q.b+'.':mode==='add'?'Знайди суму.':'Знайди різницю.';
+ E.equation.textContent=mode==='count'?'?':mode==='compare'?q.a+' □ '+q.b:q.a+' '+q.op+' '+q.b+' = ?';
+ E.hintLine.textContent='';E.actions.replaceChildren();E.answers.replaceChildren();E.answers.classList.toggle('three',mode==='compare');E.visual.classList.toggle('compare',mode==='compare');
+ showVisual(p);
+ if(q.op){
+  const h=button('Показати на предметах','',()=>{if(p.locked||p.showHelp)return;p.showHelp=true;h.disabled=true;showVisual(p);});E.actions.append(h);
+ }
+ for(const v of optionsFor(q,mode,limit)){
+  const b=button(String(v),'answer',()=>pick(p,v,b));if(mode==='compare')b.setAttribute('aria-label',v==='<'?'Менше':v==='>'?'Більше':'Дорівнює');E.answers.append(b);
+ }
+}
+function showVisual(p){
+ const q=p.q,V=p.E.visual;V.replaceChildren();
+ const count=q.op&&p.showHelp?q.result:q.a;
+ V.append(frame(p,count,mode==='count',q.op&&p.showHelp));
+ if(mode==='compare')V.append(frame(p,q.b,false,false));
+}
+function frame(p,count,interactive,demo){
+ const f=el('div','ten');f.style.setProperty('--cols',Math.min(5,limit));
+ for(let i=0;i<limit;i++){
+  const item=i<count,removed=demo&&p.q.op==='−'&&i>=count&&i<p.q.a;
+  if(interactive&&item){const b=button(p.icon,'slot',()=>{if(p.locked||p.marked.has(i))return;p.marked.add(i);b.classList.add('marked');b.textContent=String(p.marked.size);b.setAttribute('aria-pressed','true');});b.setAttribute('aria-label','Познач предмет '+(i+1));b.setAttribute('aria-pressed','false');f.append(b);}
+  else{const b=el('span','slot',item||removed?p.icon:'');b.setAttribute('aria-hidden','true');if(removed)b.classList.add('out');if(demo&&item&&i>=p.q.a)b.classList.add('add');f.append(b);}
+ }
+ return f;
+}
+function pick(p,v,b){
+ if(p.locked||p.done||b.disabled)return;
+ if(v!==p.q.result){
+  p.tries++;b.classList.add('bad');b.disabled=true;
+  p.E.hintLine.textContent=mode==='count'?'Порахуй предмети по одному. Спробуй ще!':mode==='compare'?'Порахуй предмети з обох боків.':p.q.op==='+'?'Додай предмети. Можна скористатися підказкою.':'Подумай, скільки залишиться після віднімання.';
+  tone(false);return;
+ }
+ p.locked=true;if(!p.tries&&!p.showHelp)p.score++;
+ b.classList.add('good');p.E.score.textContent=p.score+' / '+ROUNDS+' балів';
+ p.E.hintLine.textContent='Правильно!';p.root.querySelectorAll('button').forEach(x=>x.disabled=true);
+ const q=p.q;p.E.equation.textContent=mode==='count'?String(v):mode==='compare'?q.a+' '+v+' '+q.b:q.a+' '+q.op+' '+q.b+' = '+v;
+ tone(true);const token=match;
+ p.timer=setTimeout(()=>{if(token!==match)return;p.at++;if(p.at<ROUNDS)setView(p);else finish(p);},700);
+}
+function finish(p){
+ p.done=true;p.E.track.value=ROUNDS;p.E.turn.textContent='Виконано '+ROUNDS+' із '+ROUNDS;p.E.task.textContent='Твої завдання завершено!';
+ p.E.equation.textContent='✓';for(const name of ['visual','actions','answers'])p.E[name].replaceChildren();
+ if(!players.every(x=>x.done)){p.E.hintLine.textContent='Почекай, поки завершить інший гравець.';return;}
+ const [a,b]=players;a.E.hintLine.textContent=b.E.hintLine.textContent='Молодець!';
+ const winner=a.score===b.score?null:a.score>b.score?a:b;
+ if(winner)winner.root.classList.add('winner');
+ $('headline').textContent=winner?'Переміг гравець '+winner.n+'!':'Нічия!';
+ $('summary').textContent='Гравець 1: '+a.score+' із '+ROUNDS+' · Гравець 2: '+b.score+' із '+ROUNDS;
+ $('result').hidden=false;$('start').textContent='Нова партія';$('start').disabled=false;$('mode').disabled=false;$('limit').disabled=false;
+}
+function clearMatch(){
+ match++;players.forEach(p=>clearTimeout(p.timer));players=[];$('arena').replaceChildren();$('result').hidden=true;
+}
+function start(){
+ clearMatch();mode=$('mode').value;limit=+$('limit').value;
+ $('intro').hidden=true;$('arena').hidden=false;$('reset').hidden=false;$('start').disabled=true;$('mode').disabled=true;$('limit').disabled=true;
+ players=roundsFor(mode,limit).map(lane);players.forEach(setView);
+}
+$('settings').onsubmit=e=>{e.preventDefault();if(!$('start').disabled)start();};
+$('again').onclick=start;
+$('reset').onclick=()=>{clearMatch();$('intro').hidden=false;$('arena').hidden=true;$('reset').hidden=true;$('start').disabled=false;$('mode').disabled=false;$('limit').disabled=false;$('start').textContent='Почати для двох';$('start').focus();};
+$('sound').onclick=()=>{sound=!sound;$('sound').setAttribute('aria-pressed',String(sound));$('sound').textContent=sound?'Звук: увімкнено':'Звук: вимкнено';tone(true);};
+if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}};
+document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'Вийти з повного екрана':'На весь екран');
+</script></body></html>
